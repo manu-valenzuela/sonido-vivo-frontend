@@ -8,7 +8,7 @@ import Paginacion from "../components/comunes/Paginacion";
 import useCargaApi from "../hooks/useCargaApi";
 import { listarProductos } from "../services/productoService";
 
-const PRODUCTOS_POR_PAGINA = 12;
+const PRODUCTOS_POR_PAGINA = 34;
 const filtrosIniciales = { busqueda: "", categoriaId: "", marcaId: "", enOferta: false };
 
 function Productos({ onAgregar }) {
@@ -33,7 +33,7 @@ function Productos({ onAgregar }) {
 
   return (
     <Container>
-      <h2 className="mb-4 text-center fw-bold">Nuestro catálogo de instrumentos 🎸</h2>
+      <h2 className="mb-4 text-center fw-bold">Catálogo de Productos</h2>
       <CarruselOfertas />
       <FiltrosCatalogo filtros={filtros} onCambiar={cambiarFiltros} />
 

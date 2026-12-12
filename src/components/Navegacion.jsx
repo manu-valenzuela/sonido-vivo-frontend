@@ -15,9 +15,16 @@ function Navegacion({ sesion, totalItemsCarrito = 0, onCerrarSesion }) {
   }
 
   return (
-    <Navbar expand="md" bg="light" data-bs-theme="light" collapseOnSelect>
+    <Navbar expand="md" bg="dark" data-bs-theme="dark" collapseOnSelect>
       <Container>
-        <Navbar.Brand as={Link} to="/" className="fw-bold text-primary">🎸 SONIDO VIVO</Navbar.Brand>
+        <Navbar.Brand as={Link} to="/" className="d-flex fw-bold align-items-center gap-2 text-primary">
+          <img
+            src="/public/logo-small-2.png"
+            alt=""
+            height="50"
+          />
+          Sonido Vivo
+        </Navbar.Brand>
         <Navbar.Toggle aria-controls="menu-principal" />
         <Navbar.Collapse id="menu-principal">
           <Nav className="ms-auto align-items-md-center">
@@ -27,11 +34,11 @@ function Navegacion({ sesion, totalItemsCarrito = 0, onCerrarSesion }) {
             <Nav.Link as={NavLink} to="/contacto">Contacto</Nav.Link>
             {puedeComprar && (
               <Nav.Link as={NavLink} to="/carrito">
-                🛒 Carrito {totalItemsCarrito > 0 && <Badge bg="primary" pill>{totalItemsCarrito}</Badge>}
+                Carrito {totalItemsCarrito > 0 && <Badge bg="primary" pill>{totalItemsCarrito}</Badge>}
               </Nav.Link>
             )}
-            {esAdmin && <Nav.Link as={NavLink} to="/admin">⚙️ Panel administrador</Nav.Link>}
-            {esTrabajador && <Nav.Link as={NavLink} to="/trabajador">🧰 Panel trabajador</Nav.Link>}
+            {esAdmin && <Nav.Link as={NavLink} to="/admin">Panel administrador</Nav.Link>}
+            {esTrabajador && <Nav.Link as={NavLink} to="/trabajador">Panel trabajador</Nav.Link>}
 
             {sesion ? (
               <NavDropdown title={sesion.email} id="menu-usuario" align="end">
