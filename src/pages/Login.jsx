@@ -5,6 +5,7 @@ import CampoEmail from "../components/form/CampoEmail";
 import CampoContrasena from "../components/form/CampoContrasena";
 import { validarLogin } from "../utils/validarLogin";
 import { rutaInicioPorRol } from "../utils/roles";
+import Encabezado from "../components/Encabezado";
 
 const inicial = { email: "", contrasena: "" };
 
@@ -45,7 +46,7 @@ function Login({ onIniciarSesion }) {
         <Col md={6} lg={4}>
           <Card className="shadow-sm">
             <Card.Body className="p-4">
-              <h2 className="mb-4 text-center fw-bold">Iniciar sesión</h2>
+              <Encabezado titulo="Iniciar Sesión"></Encabezado>
               {errorApi && <Alert variant="danger">{errorApi}</Alert>}
               <Form onSubmit={enviar} noValidate>
                 <CampoEmail datos={datos} errores={errores} onChange={cambiar} />

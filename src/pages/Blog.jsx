@@ -3,6 +3,7 @@ import TarjetaBlog from "../components/TarjetaBlog";
 import EstadoCarga from "../components/comunes/EstadoCarga";
 import useCargaApi from "../hooks/useCargaApi";
 import { listarBlogs } from "../services/blogService";
+import Encabezado from "../components/Encabezado";
 
 function Blog() {
   const { datos, cargando, error } = useCargaApi(listarBlogs);
@@ -11,7 +12,7 @@ function Blog() {
   return (
     <Container>
       <section className="text-center mb-5 bg-light p-4 rounded shadow-sm">
-        <h1 className="mb-3 fw-bold">Blog Sonido Vivo</h1>
+        <Encabezado titulo="Blog Sonido Vivo"></Encabezado>
         <p className="lead text-muted mb-0">
           Novedades, consejos y datos curiosos del mundo musical.
         </p>

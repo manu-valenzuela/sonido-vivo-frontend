@@ -9,6 +9,7 @@ import CampoEmail from "../components/form/CampoEmail";
 import CampoContrasena from "../components/form/CampoContrasena";
 import { validarRegistro } from "../utils/validarRegistro";
 import { registrarCliente } from "../services/usuarioService";
+import Encabezado from "../components/Encabezado";
 
 const inicial = {
   nombre: "",
@@ -64,7 +65,7 @@ function Registro() {
         <Col md={8} lg={6}>
           <Card className="shadow-sm">
             <Card.Body className="p-4">
-              <h2 className="mb-4 text-center fw-bold">Registro de usuario</h2>
+              <Encabezado titulo="Registro de Usuario"></Encabezado>
               {registrado && (
                 <Alert variant="success">
                   Cuenta creada correctamente. Ya puedes <Link to="/login">iniciar sesión</Link>.

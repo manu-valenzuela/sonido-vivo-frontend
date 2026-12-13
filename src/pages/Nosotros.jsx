@@ -1,5 +1,6 @@
 import { Container, Row, Col, Image } from 'react-bootstrap';
 import TarjetaPilar from '../components/TarjetaPilares';
+import Encabezado from "../components/Encabezado";
 
 function Nosotros() {
   const pilaresData = [
@@ -24,11 +25,10 @@ function Nosotros() {
   ];
 
   return (
-    <Container className="py-5">
-      {/* Sección Hero / Historia */}
+    <Container className="p-4">
       <Row className="justify-content-center text-center mb-5">
         <Col lg={8}>
-          <h1 className="mb-4 text-center text-dark fw-bold">Nuestra Historia</h1>
+          <Encabezado titulo="Nuestra Historia"></Encabezado>
           <Image 
             src="/img/nosotros/nosotros1.jpg" 
             alt="Fachada de la tienda Sonido Vivo en Viña del Mar" 
@@ -44,8 +44,6 @@ function Nosotros() {
           </p>
         </Col>
       </Row>
-
-      {/* Sección Nuestros Pilares */}
       <section className="mt-5">
         <h2 className="text-center fw-bold mb-4">Nuestros Pilares</h2>
         <Row className="g-4">

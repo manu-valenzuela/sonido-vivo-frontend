@@ -19,9 +19,9 @@ function Navegacion({ sesion, totalItemsCarrito = 0, onCerrarSesion }) {
       <Container>
         <Navbar.Brand as={Link} to="/" className="d-flex fw-bold align-items-center gap-2 text-primary">
           <img
-            src="/public/logo-small-2.png"
+            src="/public/logo-small.png"
             alt=""
-            height="50"
+            height="40"
           />
           Sonido Vivo
         </Navbar.Brand>

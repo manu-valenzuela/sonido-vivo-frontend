@@ -7,6 +7,7 @@ import EstadoCarga from "../components/comunes/EstadoCarga";
 import Paginacion from "../components/comunes/Paginacion";
 import useCargaApi from "../hooks/useCargaApi";
 import { listarProductos } from "../services/productoService";
+import Encabezado from "../components/Encabezado";
 
 const PRODUCTOS_POR_PAGINA = 34;
 const filtrosIniciales = { busqueda: "", categoriaId: "", marcaId: "", enOferta: false };
@@ -32,8 +33,8 @@ function Productos({ onAgregar }) {
   }
 
   return (
-    <Container>
-      <h2 className="mb-4 text-center fw-bold">Catálogo de Productos</h2>
+    <Container className="p-4">
+      <Encabezado titulo="Productos"></Encabezado>
       <CarruselOfertas />
       <FiltrosCatalogo filtros={filtros} onCambiar={cambiarFiltros} />
 

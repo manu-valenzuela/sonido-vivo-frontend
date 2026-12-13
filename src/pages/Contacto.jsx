@@ -5,6 +5,7 @@ import CampoEmail from "../components/form/CampoEmail";
 import CampoMensaje from "../components/form/CampoMensaje";
 import { validarContacto } from "../utils/validarContacto";
 import { enviarMensaje } from "../services/contactoService";
+import Encabezado from "../components/Encabezado.jsx";
 
 const inicial = { nombre: "", apellidos: "", email: "", mensaje: "" };
 
@@ -46,7 +47,7 @@ function Contacto() {
         <Col md={8} lg={6}>
           <Card className="shadow-sm">
             <Card.Body className="p-4">
-              <h2 className="mb-4 text-center fw-bold">Formulario de contacto</h2>
+              <Encabezado titulo="Formulario de Contacto"></Encabezado>
               {enviado && <Alert variant="success">Mensaje enviado. Te responderemos a la brevedad.</Alert>}
               {errorApi && <Alert variant="danger">{errorApi}</Alert>}
               <Form onSubmit={enviar} noValidate>
