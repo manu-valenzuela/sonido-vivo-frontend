@@ -43,7 +43,7 @@ function Login({ onIniciarSesion }) {
   return (
     <Container>
       <Row className="justify-content-center">
-        <Col md={6} lg={4}>
+        <Col md={8} lg={6}>
           <Card className="shadow-sm">
             <Card.Body className="p-4">
               <Encabezado titulo="Iniciar Sesión"></Encabezado>

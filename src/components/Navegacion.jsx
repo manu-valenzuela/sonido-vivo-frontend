@@ -1,6 +1,7 @@
 import { Badge, Container, Nav, Navbar, NavDropdown } from "react-bootstrap";
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import { ROLES } from "../utils/roles";
+import { ENLACES } from "../utils/enlaces";
 
 function Navegacion({ sesion, totalItemsCarrito = 0, onCerrarSesion }) {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ function Navegacion({ sesion, totalItemsCarrito = 0, onCerrarSesion }) {
       <Container>
         <Navbar.Brand as={Link} to="/" className="d-flex fw-bold align-items-center gap-2 text-primary">
           <img
-            src="/public/logo-small.png"
+            src="/logo-small.png"
             alt=""
             height="40"
           />
@@ -27,11 +28,14 @@ function Navegacion({ sesion, totalItemsCarrito = 0, onCerrarSesion }) {
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="menu-principal" />
         <Navbar.Collapse id="menu-principal">
-          <Nav className="ms-auto align-items-md-center">
-            <Nav.Link as={NavLink} to="/" end>Productos</Nav.Link>
-            <Nav.Link as={NavLink} to="/nosotros">Nosotros</Nav.Link>
-            <Nav.Link as={NavLink} to="/blog">Blog</Nav.Link>
-            <Nav.Link as={NavLink} to="/contacto">Contacto</Nav.Link>
+          <Nav className="mx-auto">
+            {ENLACES.map(({ texto, ruta }) => (
+              <Nav.Link key={ruta} as={NavLink} to={ruta} end={ruta === "/"}>
+                {texto}
+              </Nav.Link>
+            ))}
+          </Nav>
+          <Nav className="align-items-md-center">
             {puedeComprar && (
               <Nav.Link as={NavLink} to="/carrito">
                 Carrito {totalItemsCarrito > 0 && <Badge bg="primary" pill>{totalItemsCarrito}</Badge>}
