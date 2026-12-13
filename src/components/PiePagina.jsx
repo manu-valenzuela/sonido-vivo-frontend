@@ -1,39 +1,52 @@
-import { Row, Col, Nav } from "react-bootstrap";
-import { Link, NavLink } from "react-router-dom";
+import { Container, Row, Col, Nav } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import MapaTienda from "../components/MapaTienda";
 import { ENLACES } from "../utils/enlaces";
 
 function PiePagina() {
   return (
-    <footer className="p-3 bg-dark text-white text-center">
-      <Row>
-      <Col className="md-8 text-start">
-      <h4>Explorar</h4>
-      <Nav className="flex-column">
-        {ENLACES.map(({ texto, ruta }) => (
-          <Nav.Link key={ruta} as={Link} to={ruta} className="px-0">
-            {texto}
-          </Nav.Link>
-        ))}
-      </Nav>
-      </Col>
-      <Col className="md-8 text-start">
-      <h4>Horarios de Atención</h4>
-        <h5>Presencial:</h5>
-        <p>Lunes a Viernes: 09:00 - 19:00 hrs.</p>
-        <p>Sábados: 10:00 - 14:00 hrs.</p>
-        <h5>Tienda Online:</h5>
-        <p>Todos los días, 24/7.</p>
-      <Nav className="flex-column">
-      </Nav>
-      </Col>
-      <Col md={4} className="d-flex justify-content-end">
-        <MapaTienda/>
-      </Col>
-      </Row>
-      <Row className="pt-3">
-        <p className="mb-0">2026 Sonido Vivo - Un desarrollo para Fullstack II de DuocUC, por Román Suárez y Manuel Valenzuela.</p>
-      </Row>
+    <footer className="bg-dark text-light pt-5 pb-3" data-bs-theme="dark">
+      <Container>
+        <Row className="g-4">
+          <Col xs={6} md={2}>
+            <h6 className="text-uppercase text-secondary mb-3">Explorar</h6>
+            <Nav className="flex-column">
+              {ENLACES.map(({ texto, ruta }) => (
+                <Nav.Link key={ruta} as={Link} to={ruta} className="px-0 py-1 link-light link-opacity-75 link-opacity-100-hover">
+                  {texto}
+                </Nav.Link>
+              ))}
+            </Nav>
+          </Col>
+
+          <Col xs={6} md={3}>
+            <h6 className="text-uppercase text-secondary mb-3">Contacto</h6>
+            <ul className="list-unstyled small">
+              <li className="mb-2">+0118 999 881 999 119 725 3</li>
+              <li className="mb-2">contacto@sonidovivo.cl</li>
+            </ul>
+          </Col>
+
+          <Col md={3}>
+            <h6 className="text-uppercase text-secondary mb-3">Horarios</h6>
+            <ul className="list-unstyled small">
+              <li className="fw-semibold">Tienda física</li>
+              <li>Lunes a viernes: 09:00 – 19:00</li>
+              <li className="mb-2">Sábados: 10:00 – 14:00</li>
+              <li className="fw-semibold">Tienda online</li>
+              <li>Todos los días, 24/7</li>
+            </ul>
+          </Col>
+
+          <Col md={4}>
+            <MapaTienda />
+          </Col>
+        </Row>
+        <hr className="border-secondary mt-4" />
+        <p className="small text-secondary text-center mb-0">
+        2026 Sonido Vivo · Desarrollado para Fullstack II, DuocUC, por Román Suárez y Manuel Valenzuela.
+        </p>
+      </Container>
     </footer>
   );
 }
