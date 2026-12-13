@@ -17,7 +17,6 @@ function MapaTienda() {
           style={{ maxWidth: 450, width: "100%" }}
         />
       <Card.Body>
-        <Card.Title>Nuestra tienda</Card.Title>
         <Card.Text>{DIRECCION}</Card.Text>
         <Button
           href={`https://www.google.com/maps/dir/?api=1&destination=${destino}`}

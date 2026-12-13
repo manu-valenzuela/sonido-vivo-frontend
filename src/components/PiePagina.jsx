@@ -22,7 +22,9 @@ function PiePagina() {
           <Col xs={6} md={3}>
             <h6 className="text-uppercase text-secondary mb-3">Contacto</h6>
             <ul className="list-unstyled small">
+              <li className="fw-semibold">Teléfono</li>
               <li className="mb-2">+0118 999 881 999 119 725 3</li>
+              <li className="fw-semibold">E-mail</li>
               <li className="mb-2">contacto@sonidovivo.cl</li>
             </ul>
           </Col>
@@ -39,6 +41,7 @@ function PiePagina() {
           </Col>
 
           <Col md={4}>
+            <h6 className="text-uppercase text-secondary mb-3">Nuestra Tienda</h6>
             <MapaTienda />
           </Col>
         </Row>
