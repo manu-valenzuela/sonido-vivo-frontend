@@ -11,7 +11,7 @@ function App() {
   return (
     <>
       <Navegacion sesion={sesion} totalItemsCarrito={carrito.carrito.totalItems} onCerrarSesion={cerrarSesion} />
-      <main className="py-4">
+      <main className="">
         <RutasApp sesion={sesion} onIniciarSesion={iniciarSesion} carrito={carrito} />
       </main>
       <PiePagina />
