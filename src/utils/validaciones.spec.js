@@ -75,7 +75,7 @@ describe("validarUsuario()", () => {
     email: "paula@duoc.cl", direccion: "Calle 1", contrasena: "Clave123", rol: "TRABAJADOR", telefono: "",
   };
   test("al crear exige contraseña; al editar es opcional", () => {
-    expect(validarUsuario({ ...valido, contrasena: "" }, false).contrasena).toBe("Contraseña obligatoria");
+    expect(validarUsuario({ ...valido, contrasena: "" }, false).contrasena).toBe("La contraseña es obligatoria");
     expect(validarUsuario({ ...valido, contrasena: "" }, true)).toEqual({});
   });
   test("exige un rol existente", () => {
