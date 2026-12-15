@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Alert, Button, Card, Col, Container, Form, ProgressBar, Row } from "react-bootstrap";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import CampoDespacho from "../components/form/CampoDespacho";
 import TablaDetalleProductos from "../components/compras/TablaDetalleProductos";
 import EstadoCarga from "../components/comunes/EstadoCarga";
@@ -18,7 +18,11 @@ const inicial = { tipoDespacho: "DOMICILIO", lugarDespacho: "" };
 function Checkout({ carrito }) {
   const { items, total } = carrito.carrito;
   const { datos: perfil, cargando, error } = useCargaApi(obtenerPerfil);
-  const [datos, setDatos] = useState(inicial);
+  const { state } = useLocation();
+  const [datos, setDatos] = useState(() => ({
+    ...inicial,
+    ...(state?.datosDespacho ?? {}),
+  }));
   const [errores, setErrores] = useState({});
   const [procesando, setProcesando] = useState(false);
   const navigate = useNavigate();
@@ -29,13 +33,25 @@ function Checkout({ carrito }) {
     metodoPago: METODO_PAGO_SIMULADO,
   };
 
+  function irAPagoError(mensaje) {
+    navigate("/pago-error", {
+      replace: true,
+      state: {
+        mensaje,
+        datosDespacho: datos,
+        resumen: { items, total },
+        perfil,
+      },
+    });
+  }
+
   async function confirmarPago() {
     try {
       const venta = await crearVenta(solicitud);
       await carrito.recargar();
       navigate(`/pago-exitoso/${venta.id}`, { replace: true });
     } catch (e) {
-      navigate("/pago-error", { replace: true, state: { mensaje: e.message } });
+      irAPagoError(e.message);
     }
   }
 
@@ -49,7 +65,7 @@ function Checkout({ carrito }) {
     } catch (e) {
       mensaje = `Cancelaste el pago, pero no se pudo registrar la compra rechazada: ${e.message}`;
     }
-    navigate("/pago-error", { replace: true, state: { mensaje } });
+    irAPagoError(mensaje);
   }
 
   function cambiar(evento) {
