@@ -1,5 +1,5 @@
 import { Col, Row } from "react-bootstrap";
-import ListaEditable from "../../components/panel/ListaEditable";
+import ListaEditable from "../../components/gestion/ListaEditable";
 import { listarCategorias, crearCategoria, actualizarCategoria, eliminarCategoria } from "../../services/categoriaService";
 import { listarMarcas, crearMarca, actualizarMarca, eliminarMarca } from "../../services/marcaService";
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button, Card, Col, Form, Row, Table } from "react-bootstrap";
 import { Link, useNavigate } from "react-router-dom";
-import CampoTexto from "../../components/form/CampoTexto";
+import CampoTexto from "../../components/comunes/form/CampoTexto";
 import EstadoCarga from "../../components/comunes/EstadoCarga";
 import AlertaResultado from "../../components/comunes/AlertaResultado";
 import ModalConfirmacion from "../../components/comunes/ModalConfirmacion";
@@ -9,7 +9,7 @@ import useCargaApi from "../../hooks/useCargaApi";
 import useAccionApi from "../../hooks/useAccionApi";
 import useFormulario from "../../hooks/useFormulario";
 import { generarReporte, listarReportes, eliminarReporte } from "../../services/reporteService";
-import { validarReporte } from "../../utils/validarReporte";
+import { validarReporte } from "../../utils/validaciones/validarReporte";
 import { formatearFecha, formatearPeriodo } from "../../utils/fecha";
 
 const vacio = { titulo: "", fechaInicio: "", fechaFin: "" };

@@ -1,6 +1,6 @@
 import { Container, Row, Col, Nav } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import MapaTienda from "../components/MapaTienda";
+import MapaTienda from "./MapaTienda";
 import { ENLACES } from "../utils/enlaces";
 
 function PiePagina() {

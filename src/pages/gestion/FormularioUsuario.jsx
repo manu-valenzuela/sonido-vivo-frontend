@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react";
 import { Button, Card, Col, Form, Row } from "react-bootstrap";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import CampoNombreYApellido from "../../components/form/CampoNombreYApellido";
-import CampoRun from "../../components/form/CampoRun";
-import CampoEmail from "../../components/form/CampoEmail";
-import CampoContrasena from "../../components/form/CampoContrasena";
-import CampoRegionYComuna from "../../components/form/CampoRegionYComuna";
-import CampoDireccion from "../../components/form/CampoDireccion";
-import CampoTexto from "../../components/form/CampoTexto";
-import CampoSelect from "../../components/form/CampoSelect";
+import CampoNombreYApellido from "../../components/comunes/form/CampoNombreYApellido";
+import CampoRun from "../../components/comunes/form/CampoRun";
+import CampoEmail from "../../components/comunes/form/CampoEmail";
+import CampoContrasena from "../../components/comunes/form/CampoContrasena";
+import CampoRegionYComuna from "../../components/comunes/form/CampoRegionYComuna";
+import CampoDireccion from "../../components/comunes/form/CampoDireccion";
+import CampoTexto from "../../components/comunes/form/CampoTexto";
+import CampoSelect from "../../components/comunes/form/CampoSelect";
 import AlertaResultado from "../../components/comunes/AlertaResultado";
 import useAccionApi from "../../hooks/useAccionApi";
 import useFormulario from "../../hooks/useFormulario";
 import { obtenerUsuario, crearUsuario, actualizarUsuario } from "../../services/usuarioService";
-import { validarUsuario } from "../../utils/validarUsuario";
+import { validarUsuario } from "../../utils/validaciones/validarUsuario";
 import { ROLES } from "../../utils/roles";
 
 const vacio = {

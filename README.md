@@ -53,18 +53,22 @@ Usuario inicial: `admin@duoc.cl` / `Admin1234!` (lo crea el backend al iniciar).
 ## Estructura del proyecto
 ```text
 src/
-├── components/      # Componentes visuales reutilizables (reciben props)
-│   ├── buttons/     # Botones del catálogo
-│   ├── carrito/     # Ítems del carrito
-│   ├── compras/     # Boleta, detalle de productos, estado de venta
-│   ├── comunes/     # Carga, errores, paginación, filtros, confirmaciones
-│   ├── form/        # Campos de formulario reutilizables
-│   └── panel/       # Estructura de los paneles y listas editables
-├── hooks/           # useSesion, useCarrito, useCargaApi, useAccionApi, useCuentaRegresiva
-├── pages/           # Páginas públicas, cliente/ y gestion/ (paneles)
+├── components/      # Componentes visuales (reciben props), con las mismas secciones que pages/
+│   ├── tienda/      # Solo páginas públicas: tarjetas, carrusel, encabezado, botón de agregar al carrito
+│   ├── cliente/     # Solo páginas del cliente: ítem del carrito, modal de boleta
+│   ├── gestion/     # Solo paneles: estructura del panel y listas editables
+│   ├── comunes/     # Usados por más de una sección: carga, alertas, paginación, filtros, boleta
+│   │   └── form/    # Campos de formulario reutilizables
+│   └── *.jsx        # Navegación, pie de página y mapa, presentes en toda la aplicación
+├── hooks/           # useSesion, useCarrito, useCargaApi, useAccionApi, useFormulario, useCuentaRegresiva
+├── pages/           # Una carpeta por sección, según quién puede entrar
+│   ├── tienda/      # Públicas: catálogo, blog, contacto, login, registro
+│   ├── cliente/     # Con sesión: carrito, pago, compras y perfil
+│   └── gestion/     # Paneles del trabajador y del administrador
 ├── routes/          # Rutas, protección por rol y secciones de los paneles
 ├── services/        # Un archivo por recurso del backend; apiCliente agrega el JWT
-├── utils/           # Validaciones, formatos, roles, estados y sesión
+├── utils/           # Formatos, roles, estados y sesión
+│   └── validaciones/ # Reglas de validación de cada formulario
 └── App.jsx          # Arma navegación, rutas y pie de página
 ```
 

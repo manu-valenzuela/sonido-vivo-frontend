@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Badge, Button, Form, InputGroup, Table } from "react-bootstrap";
-import FiltrosCatalogo from "../../components/FiltrosCatalogo";
+import FiltrosCatalogo from "../../components/comunes/FiltrosCatalogo";
 import EstadoCarga from "../../components/comunes/EstadoCarga";
 import Paginacion from "../../components/comunes/Paginacion";
 import AlertaResultado from "../../components/comunes/AlertaResultado";
