@@ -35,7 +35,7 @@ function GestionProductos({ base }) {
     <>
       <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
         <h1 className="h3 fw-bold mb-0">Productos</h1>
-        <Button as={Link} to={`${base}/productos/nuevo`}>➕ Nuevo producto</Button>
+        <Button variant="dark" as={Link} to={`${base}/productos/nuevo`}>Nuevo producto</Button>
       </div>
       <FiltrosCatalogo filtros={filtros} onCambiar={(nuevos) => { setFiltros(nuevos); setPagina(1); }} />
       <AlertaResultado error={accion.error} exito={accion.exito} onCerrar={accion.limpiar} />
@@ -53,7 +53,7 @@ function GestionProductos({ base }) {
                 <td className="text-end">{producto.stock}</td>
                 <td>{producto.enOferta && <Badge bg="danger">Oferta</Badge>}</td>
                 <td className="text-nowrap">
-                  <Button as={Link} to={`${base}/productos/${producto.id}/editar`} size="sm" variant="primary" className="me-1">Editar</Button>
+                  <Button variant="dark" as={Link} to={`${base}/productos/${producto.id}/editar`} size="sm" variant="outline-dark" className="me-1">Editar</Button>
                   <Button size="sm" variant="outline-danger" onClick={() => setPorEliminar(producto)}>Eliminar</Button>
                 </td>
               </tr>

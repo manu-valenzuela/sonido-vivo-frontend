@@ -63,7 +63,7 @@ function FormularioBlog({ base }) {
             <CampoTexto nombre="parrafo3" etiqueta="Párrafo 3" multilinea filas={4} {...propsCampo} />
             <div className="d-flex justify-content-end gap-2">
               <Button as={Link} to={`${base}/blog`} variant="secondary">Cancelar</Button>
-              <Button type="submit" disabled={accion.procesando}>
+              <Button type="submit" variant="dark" disabled={accion.procesando}>
                 {accion.procesando ? "Guardando..." : "Guardar"}
               </Button>
             </div>

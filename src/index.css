@@ -8,4 +8,36 @@
 /* El contenido ocupa el espacio disponible y deja el pie de página abajo */
 #root > main {
   flex: 1 0 auto;
+  padding-block: var(--espacio-pagina);
+}
+
+/* Espacio entre la navegación, el contenido y el pie de página. Se define una sola vez */
+:root {
+  --espacio-pagina: 1.5rem;
+}
+
+/* Para páginas con imagen de fondo que debe tocar la navegación y el pie (por ejemplo, Nosotros) */
+.fondo-completo {
+  margin-block: calc(-1 * var(--espacio-pagina));
+}
+
+/* Panel de gestión: menú lateral sobrio, en la escala de grises del logo */
+.menu-panel .nav-link {
+  color: var(--bs-body-color);
+}
+.menu-panel .nav-link:hover {
+  background-color: var(--bs-gray-200);
+}
+.menu-panel .nav-link.active {
+  background-color: var(--bs-dark);
+  color: var(--bs-white);
+}
+
+/* Tarjetas del resumen: blancas con borde; se marcan al pasar el cursor */
+.tarjeta-indicador {
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.tarjeta-indicador:hover {
+  border-color: var(--bs-dark);
+  box-shadow: var(--bs-box-shadow-sm);
 }

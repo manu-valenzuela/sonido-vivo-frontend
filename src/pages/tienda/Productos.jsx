@@ -9,7 +9,7 @@ import useCargaApi from "../../hooks/useCargaApi";
 import { listarProductos } from "../../services/productoService";
 import Encabezado from "../../components/tienda/Encabezado";
 
-const PRODUCTOS_POR_PAGINA = 34;
+const PRODUCTOS_POR_PAGINA = 21;
 const filtrosIniciales = { busqueda: "", categoriaId: "", marcaId: "", enOferta: false };
 
 function Productos({ onAgregar }) {

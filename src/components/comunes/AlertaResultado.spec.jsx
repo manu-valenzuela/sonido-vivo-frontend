@@ -3,14 +3,14 @@ import userEvent from "@testing-library/user-event";
 import AlertaResultado from "./AlertaResultado";
 
 beforeEach(() => {
-  vi.mocked(Element.prototype.scrollIntoView).mockClear();
+  vi.mocked(window.scrollTo).mockClear();
 });
 
 describe("AlertaResultado", () => {
   test("sin mensaje no muestra nada ni mueve la página", () => {
     const { container } = render(<AlertaResultado />);
     expect(container).toBeEmptyDOMElement();
-    expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+    expect(window.scrollTo).not.toHaveBeenCalled();
   });
 
   test("muestra el error con prioridad sobre el éxito y el aviso", () => {
@@ -26,13 +26,13 @@ describe("AlertaResultado", () => {
     expect(screen.getByRole("alert")).toHaveClass("alert-info");
   });
 
-  test("desplaza la página hasta la alerta cada vez que aparece un mensaje nuevo", () => {
+  test("lleva la página al inicio cada vez que aparece un mensaje nuevo", () => {
     const { rerender } = render(<AlertaResultado />);
     rerender(<AlertaResultado exito="Usuario creado" />);
-    expect(Element.prototype.scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "nearest" });
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
 
     rerender(<AlertaResultado error="El RUN ya se encuentra registrado" />);
-    expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(2);
+    expect(window.scrollTo).toHaveBeenCalledTimes(2);
   });
 
   test("solo se puede cerrar si se indica qué hacer al cerrarla", async () => {

@@ -53,7 +53,7 @@ function ListaEditable({ titulo, listar, crear, actualizar, eliminar }) {
           <InputGroup>
             <Form.Control placeholder="Nuevo nombre" aria-label={`Nuevo elemento de ${titulo}`} maxLength={100}
               value={nuevo} onChange={(e) => setNuevo(e.target.value)} />
-            <Button type="submit" disabled={!nombreValido(nuevo) || accion.procesando}>Agregar</Button>
+            <Button type="submit" variant="dark" disabled={!nombreValido(nuevo) || accion.procesando}>Agregar</Button>
           </InputGroup>
         </Form>
         <EstadoCarga cargando={cargando} error={error} vacio={elementos.length === 0}>
@@ -64,13 +64,13 @@ function ListaEditable({ titulo, listar, crear, actualizar, eliminar }) {
                   <>
                     <Form.Control size="sm" value={edicion.nombre} maxLength={100} aria-label="Nuevo nombre"
                       onChange={(e) => setEdicion({ ...edicion, nombre: e.target.value })} />
-                    <Button size="sm" disabled={!nombreValido(edicion.nombre) || accion.procesando} onClick={guardarEdicion}>Guardar</Button>
+                    <Button size="sm" variant="dark" disabled={!nombreValido(edicion.nombre) || accion.procesando} onClick={guardarEdicion}>Guardar</Button>
                     <Button size="sm" variant="secondary" onClick={() => setEdicion({ id: null, nombre: "" })}>Cancelar</Button>
                   </>
                 ) : (
                   <>
                     <span className="me-auto">{elemento.nombre}</span>
-                    <Button size="sm" variant="outline-primary" onClick={() => setEdicion(elemento)}>Renombrar</Button>
+                    <Button size="sm" variant="outline-dark" onClick={() => setEdicion(elemento)}>Renombrar</Button>
                     <Button size="sm" variant="outline-danger" onClick={() => setPorEliminar(elemento)}>Eliminar</Button>
                   </>
                 )}

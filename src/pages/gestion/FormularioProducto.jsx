@@ -93,7 +93,7 @@ function FormularioProducto({ base }) {
             </Row>
             <div className="d-flex justify-content-end gap-2">
               <Button as={Link} to={`${base}/productos`} variant="secondary">Cancelar</Button>
-              <Button type="submit" disabled={accion.procesando}>{accion.procesando ? "Guardando..." : "Guardar"}</Button>
+              <Button type="submit" variant="dark" disabled={accion.procesando}>{accion.procesando ? "Guardando..." : "Guardar"}</Button>
             </div>
           </Form>
         </Card.Body>
