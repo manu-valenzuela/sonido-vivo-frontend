@@ -12,6 +12,7 @@ import { listarVentas, cambiarEstadoVenta, anularVenta } from "../../services/ve
 import { ESTADOS_VENTA, TIPOS_DESPACHO, siguienteEstadoVenta } from "../../utils/estados";
 import { formatearPrecio } from "../../utils/precio";
 import { formatearFecha } from "../../utils/fecha";
+import TituloPanel from "../../components/gestion/TituloPanel";
 
 const NO_ANULABLES = ["ANULADA", "RECHAZADA"];
 
@@ -39,7 +40,7 @@ function GestionVentas({ esAdmin = false }) {
 
   return (
     <>
-      <h1 className="h3 fw-bold mb-4">Ventas</h1>
+      <TituloPanel titulo="Ventas" />
       <FiltroEstado id="filtroVentas" valor={estado} catalogo={ESTADOS_VENTA} onCambiar={setEstado} />
       <AlertaResultado error={accion.error} exito={accion.exito} onCerrar={accion.limpiar} />
       <EstadoCarga cargando={cargando} error={error} vacio={ventas.length === 0} mensajeVacio="No hay ventas con este estado.">

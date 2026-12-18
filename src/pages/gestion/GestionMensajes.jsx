@@ -10,6 +10,7 @@ import useAccionApi from "../../hooks/useAccionApi";
 import { listarMensajes, cambiarEstadoMensaje, eliminarMensaje } from "../../services/contactoService";
 import { ESTADOS_CONTACTO } from "../../utils/estados";
 import { formatearFecha } from "../../utils/fecha";
+import TituloPanel from "../../components/gestion/TituloPanel";
 
 function GestionMensajes({ esAdmin = false }) {
   const [estado, setEstado] = useState("");
@@ -33,7 +34,7 @@ function GestionMensajes({ esAdmin = false }) {
 
   return (
     <>
-      <h1 className="h3 fw-bold mb-4">Mensajes de contacto</h1>
+      <TituloPanel titulo="Mensajes de contacto" />
       <FiltroEstado id="filtroMensajes" valor={estado} catalogo={ESTADOS_CONTACTO} onCambiar={setEstado} />
       <AlertaResultado error={accion.error} exito={accion.exito} onCerrar={accion.limpiar} />
       <EstadoCarga cargando={cargando} error={error} vacio={mensajes.length === 0} mensajeVacio="No hay mensajes con este estado.">
@@ -47,7 +48,7 @@ function GestionMensajes({ esAdmin = false }) {
                 <td>{formatearFecha(mensaje.fecha)}</td>
                 <td>{mensaje.nombre} {mensaje.apellidos}<br /><small className="text-muted">{mensaje.email}</small></td>
                 <td><EstadoBadge estado={mensaje.estado} catalogo={ESTADOS_CONTACTO} /></td>
-                <td style={{ minWidth: "160px" }}>
+                <td className="columna-control">
                   <Form.Select size="sm" value={mensaje.estado} disabled={accion.procesando}
                     aria-label={`Estado del mensaje de ${mensaje.nombre}`}
                     onChange={(e) => cambiarEstado(mensaje, e.target.value)}>
@@ -79,7 +80,7 @@ function GestionMensajes({ esAdmin = false }) {
         </Modal.Header>
         <Modal.Body>
           <p className="text-muted small mb-2">{mensajeVisible?.email} · {formatearFecha(mensajeVisible?.fecha)}</p>
-          <p style={{ whiteSpace: "pre-line" }}>{mensajeVisible?.mensaje}</p>
+          <p className="texto-con-saltos">{mensajeVisible?.mensaje}</p>
         </Modal.Body>
       </Modal>
     </>

@@ -8,6 +8,7 @@ import useCargaApi from "../../hooks/useCargaApi";
 import useAccionApi from "../../hooks/useAccionApi";
 import { listarUsuarios, cambiarEstadoUsuario } from "../../services/usuarioService";
 import { ROLES } from "../../utils/roles";
+import TituloPanel from "../../components/gestion/TituloPanel";
 
 function coincide(usuario, texto) {
   const busqueda = texto.trim().toLowerCase();
@@ -34,10 +35,9 @@ function GestionUsuarios({ base, esAdmin = false, emailSesion }) {
 
   return (
     <>
-      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-        <h1 className="h3 fw-bold mb-0">Usuarios</h1>
+      <TituloPanel titulo="Usuarios">
         {esAdmin && <Button variant="dark" as={Link} to={`${base}/usuarios/nuevo`}>Nuevo usuario</Button>}
-      </div>
+      </TituloPanel>
       <Row className="g-2 mb-3">
         <Col md={6}>
           <Form.Control type="search" placeholder="Buscar por nombre, email o RUN" aria-label="Buscar usuario"
@@ -67,7 +67,7 @@ function GestionUsuarios({ base, esAdmin = false, emailSesion }) {
                 <td><Badge bg={usuario.activo ? "success" : "secondary"}>{usuario.activo ? "Activo" : "Inactivo"}</Badge></td>
                 {esAdmin && (
                   <td className="text-nowrap">
-                    <Button variant="dark" as={Link} to={`${base}/usuarios/${usuario.id}/editar`} size="sm" variant="outline-dark" className="me-1">Editar</Button>
+                    <Button as={Link} to={`${base}/usuarios/${usuario.id}/editar`} size="sm" variant="outline-dark" className="me-1">Editar</Button>
                     {usuario.email !== emailSesion && (
                       <Button size="sm" variant={usuario.activo ? "outline-danger" : "outline-success"}
                         onClick={() => setPorCambiar(usuario)}>

@@ -10,6 +10,7 @@ import useCargaApi from "../../hooks/useCargaApi";
 import useAccionApi from "../../hooks/useAccionApi";
 import { listarProductos, eliminarProducto } from "../../services/productoService";
 import { formatearPrecio } from "../../utils/precio";
+import TituloPanel from "../../components/gestion/TituloPanel";
 
 const POR_PAGINA = 20;
 const filtrosIniciales = { busqueda: "", categoriaId: "", marcaId: "", enOferta: false };
@@ -33,34 +34,34 @@ function GestionProductos({ base }) {
 
   return (
     <>
-      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-        <h1 className="h3 fw-bold mb-0">Productos</h1>
+      <TituloPanel titulo="Productos">
         <Button variant="dark" as={Link} to={`${base}/productos/nuevo`}>Nuevo producto</Button>
-      </div>
+      </TituloPanel>
       <FiltrosCatalogo filtros={filtros} onCambiar={(nuevos) => { setFiltros(nuevos); setPagina(1); }} />
       <AlertaResultado error={accion.error} exito={accion.exito} onCerrar={accion.limpiar} />
       <EstadoCarga cargando={cargando} error={error} vacio={productos.length === 0} mensajeVacio="No hay productos con estos filtros.">
-        <Table responsive hover size="sm" className="align-middle">
-          <thead>
-            <tr><th>ID</th><th>Producto</th><th className="text-end">Precio</th><th className="text-end">Stock</th><th></th><th></th></tr>
-          </thead>
-          <tbody>
-            {visibles.map((producto) => (
-              <tr key={producto.id}>
-                <td>{producto.id}</td>
-                <td>{producto.nombre}<br /><small className="text-muted">{producto.categoriaNombre} · {producto.marcaNombre}</small></td>
-                <td className="text-end">{formatearPrecio(producto.precio)}</td>
-                <td className="text-end">{producto.stock}</td>
-                <td>{producto.enOferta && <Badge bg="danger">Oferta</Badge>}</td>
-                <td className="text-nowrap">
-                  <Button variant="dark" as={Link} to={`${base}/productos/${producto.id}/editar`} size="sm" variant="outline-dark" className="me-1">Editar</Button>
-                  <Button size="sm" variant="outline-danger" onClick={() => setPorEliminar(producto)}>Eliminar</Button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </Table>
-        <Paginacion paginaActual={pagina} totalPaginas={totalPaginas} onCambiar={setPagina} />
+        <Paginacion paginaActual={pagina} totalPaginas={totalPaginas} onCambiar={setPagina}>
+          <Table responsive hover size="sm" className="align-middle">
+            <thead>
+              <tr><th>ID</th><th>Producto</th><th className="text-end">Precio</th><th className="text-end">Stock</th><th></th><th></th></tr>
+            </thead>
+            <tbody>
+              {visibles.map((producto) => (
+                <tr key={producto.id}>
+                  <td>{producto.id}</td>
+                  <td>{producto.nombre}<br /><small className="text-muted">{producto.categoriaNombre} · {producto.marcaNombre}</small></td>
+                  <td className="text-end">{formatearPrecio(producto.precio)}</td>
+                  <td className="text-end">{producto.stock}</td>
+                  <td>{producto.enOferta && <Badge bg="danger">Oferta</Badge>}</td>
+                  <td className="text-nowrap">
+                    <Button as={Link} to={`${base}/productos/${producto.id}/editar`} size="sm" variant="outline-dark" className="me-1">Editar</Button>
+                    <Button size="sm" variant="outline-danger" onClick={() => setPorEliminar(producto)}>Eliminar</Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        </Paginacion>
       </EstadoCarga>
       <ModalConfirmacion mostrar={Boolean(porEliminar)} titulo="Eliminar producto"
         mensaje={`¿Eliminar "${porEliminar?.nombre}" del catálogo? Esta acción no se puede deshacer.`}

@@ -18,7 +18,7 @@ function DetalleProducto({ onAgregar }) {
           <Row className="align-items-center">
             <Col xs={12} md={6} className="mb-4 mb-md-0">
               <Image src={producto.imagen} alt={producto.nombre} rounded fluid
-                className="shadow-sm w-100" style={{ maxHeight: "450px", objectFit: "cover" }} />
+                className="imagen-detalle object-fit-cover shadow-sm w-100" />
             </Col>
             <Col xs={12} md={6}>
               <div className="d-flex gap-1 mb-2">

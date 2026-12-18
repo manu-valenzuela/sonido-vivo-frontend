@@ -57,7 +57,7 @@ function ListaEditable({ titulo, listar, crear, actualizar, eliminar }) {
           </InputGroup>
         </Form>
         <EstadoCarga cargando={cargando} error={error} vacio={elementos.length === 0}>
-          <ListGroup variant="flush" style={{ maxHeight: "460px", overflowY: "auto" }}>
+          <ListGroup variant="flush" className="lista-desplazable overflow-y-auto">
             {elementos.map((elemento) => (
               <ListGroup.Item key={elemento.id} className="d-flex align-items-center gap-2">
                 {edicion.id === elemento.id ? (

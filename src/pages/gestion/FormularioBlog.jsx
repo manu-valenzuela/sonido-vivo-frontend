@@ -7,6 +7,7 @@ import useAccionApi from "../../hooks/useAccionApi";
 import useFormulario from "../../hooks/useFormulario";
 import { obtenerBlog, crearBlog, actualizarBlog } from "../../services/blogService";
 import { validarBlog } from "../../utils/validaciones/validarBlog";
+import TituloPanel from "../../components/gestion/TituloPanel";
 
 const vacio = {
   titulo: "", resumen: "", imagen: "", parrafo1: "", subtitulo1: "",
@@ -43,7 +44,7 @@ function FormularioBlog({ base }) {
 
   return (
     <>
-      <h1 className="h3 fw-bold mb-4">{id ? "Editar" : "Nuevo"} artículo</h1>
+      <TituloPanel titulo={`${id ? "Editar" : "Nuevo"} artículo`} />
       <AlertaResultado error={errorCarga || accion.error} onCerrar={accion.limpiar} />
       <Card className="shadow-sm">
         <Card.Body>
@@ -53,7 +54,7 @@ function FormularioBlog({ base }) {
             <CampoTexto nombre="imagen" etiqueta="URL de la imagen" maxLength={500} {...propsCampo}
               ayuda="Dirección web de la imagen principal del artículo." />
             {datos.imagen && !errores.imagen && (
-              <Image src={datos.imagen} alt="Vista previa" rounded className="mb-3" style={{ maxHeight: "160px" }} />
+              <Image src={datos.imagen} alt="Vista previa" rounded className="vista-previa mb-3" />
             )}
             <CampoTexto nombre="parrafo1" etiqueta="Párrafo 1" multilinea filas={4} {...propsCampo} />
             <CampoTexto nombre="subtitulo1" etiqueta="Subtítulo 1" maxLength={200} {...propsCampo} />

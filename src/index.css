@@ -1,4 +1,16 @@
-/* Estilos globales mínimos: la tipografía, los colores y la grilla los aporta Bootstrap */
+/* Estilos propios de Sonido Vivo.
+   La tipografía, los colores, la grilla y la mayoría de las utilidades las aporta Bootstrap.
+   Aquí solo va lo que Bootstrap no trae, agrupado por secciones. */
+
+/* ============================================================
+   1. Estructura de la página
+   ============================================================ */
+
+:root {
+  /* Espacio entre la navegación, el contenido y el pie de página */
+  --espacio-pagina: 1.5rem;
+}
+
 #root {
   min-height: 100svh;
   display: flex;
@@ -11,23 +23,86 @@
   padding-block: var(--espacio-pagina);
 }
 
-/* Espacio entre la navegación, el contenido y el pie de página. Se define una sola vez */
-:root {
-  --espacio-pagina: 1.5rem;
-}
-
-/* Para páginas con imagen de fondo que debe tocar la navegación y el pie (por ejemplo, Nosotros) */
+/* Para contenido que debe tocar la navegación y el pie de página (fondos de imagen) */
 .fondo-completo {
   margin-block: calc(-1 * var(--espacio-pagina));
 }
 
-/* Panel de gestión: menú lateral sobrio, en la escala de grises del logo */
+/* ============================================================
+   2. Fondos e imágenes
+   ============================================================ */
+
+/* Fondo de página (componente FondoImagen): capa oscura para que el texto se lea e imagen fija al desplazarse.
+   La imagen llega en la variable --imagen-fondo, porque cambia según la página. */
+.fondo-imagen {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), var(--imagen-fondo);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Diapositiva del carrusel de ofertas: imagen del producto oscurecida bajo el texto */
+.diapositiva-oferta {
+  height: 300px;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), var(--imagen-fondo);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Alturas de imagen. Se combinan con object-fit-cover de Bootstrap para recortar sin deformar */
+.imagen-tarjeta {
+  height: 220px;
+}
+
+.imagen-tarjeta-baja {
+  height: 130px;
+}
+
+.imagen-detalle {
+  max-height: 450px;
+}
+
+.vista-previa {
+  max-height: 170px;
+}
+
+/* ============================================================
+   3. Listas, tablas y textos
+   ============================================================ */
+
+/* Listas largas dentro de una tarjeta. Se combina con overflow-y-auto de Bootstrap */
+.lista-desplazable {
+  max-height: 420px;
+}
+
+/* Columna con un control (lista desplegable o campo con botón) que no debe estrecharse */
+.columna-control {
+  min-width: 170px;
+}
+
+/* Inicio de los datos paginados (componente Paginacion): al cambiar de página queda este margen sobre la lista */
+.datos-paginados {
+  scroll-margin-top: var(--espacio-pagina);
+}
+
+/* Respeta los saltos de línea que escribió el usuario (mensajes de contacto) */
+.texto-con-saltos {
+  white-space: pre-line;
+}
+
+/* ============================================================
+   4. Panel de gestión
+   ============================================================ */
+
+/* Menú lateral sobrio, en la escala de grises del logo */
 .menu-panel .nav-link {
   color: var(--bs-body-color);
 }
+
 .menu-panel .nav-link:hover {
   background-color: var(--bs-gray-200);
 }
+
 .menu-panel .nav-link.active {
   background-color: var(--bs-dark);
   color: var(--bs-white);
@@ -37,6 +112,7 @@
 .tarjeta-indicador {
   transition: border-color 0.15s, box-shadow 0.15s;
 }
+
 .tarjeta-indicador:hover {
   border-color: var(--bs-dark);
   box-shadow: var(--bs-box-shadow-sm);

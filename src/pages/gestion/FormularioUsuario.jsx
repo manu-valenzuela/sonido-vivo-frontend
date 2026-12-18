@@ -15,6 +15,7 @@ import useFormulario from "../../hooks/useFormulario";
 import { obtenerUsuario, crearUsuario, actualizarUsuario } from "../../services/usuarioService";
 import { validarUsuario } from "../../utils/validaciones/validarUsuario";
 import { ROLES } from "../../utils/roles";
+import TituloPanel from "../../components/gestion/TituloPanel";
 
 const vacio = {
   nombre: "", apellidos: "", run: "", email: "", contrasena: "", telefono: "",
@@ -65,7 +66,7 @@ function FormularioUsuario({ base }) {
 
   return (
     <>
-      <h1 className="h3 fw-bold mb-4">{id ? "Editar" : "Nuevo"} usuario</h1>
+      <TituloPanel titulo={`${id ? "Editar" : "Nuevo"} usuario`} />
       <AlertaResultado error={errorCarga || accion.error} onCerrar={accion.limpiar} />
       <Card className="shadow-sm">
         <Card.Body>

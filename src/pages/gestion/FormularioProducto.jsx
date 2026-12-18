@@ -11,6 +11,7 @@ import { obtenerProducto, crearProducto, actualizarProducto } from "../../servic
 import { listarCategorias } from "../../services/categoriaService";
 import { listarMarcas } from "../../services/marcaService";
 import { validarProducto } from "../../utils/validaciones/validarProducto";
+import TituloPanel from "../../components/gestion/TituloPanel";
 
 const vacio = {
   id: "", nombre: "", categoriaId: "", marcaId: "", precio: "", stock: "",
@@ -65,7 +66,7 @@ function FormularioProducto({ base }) {
 
   return (
     <>
-      <h1 className="h3 fw-bold mb-4">{id ? `Editar producto ${id}` : "Nuevo producto"}</h1>
+      <TituloPanel titulo={id ? `Editar producto ${id}` : "Nuevo producto"} />
       <AlertaResultado error={errorCarga || accion.error} onCerrar={accion.limpiar} />
       <Card className="shadow-sm">
         <Card.Body>
@@ -87,7 +88,7 @@ function FormularioProducto({ base }) {
                 <CampoTexto nombre="descripcion" etiqueta="Descripción (opcional)" multilinea filas={4} maxLength={500} {...propsCampo} />
                 <CampoTexto nombre="imagen" etiqueta="URL de la imagen (opcional)" maxLength={500} {...propsCampo} />
                 {datos.imagen && (
-                  <Image src={datos.imagen} alt="Vista previa" rounded className="mb-3" style={{ maxHeight: "180px" }} />
+                  <Image src={datos.imagen} alt="Vista previa" rounded className="vista-previa mb-3" />
                 )}
               </Col>
             </Row>

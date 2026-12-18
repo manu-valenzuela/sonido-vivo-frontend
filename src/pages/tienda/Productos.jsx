@@ -8,8 +8,10 @@ import Paginacion from "../../components/comunes/Paginacion";
 import useCargaApi from "../../hooks/useCargaApi";
 import { listarProductos } from "../../services/productoService";
 import Encabezado from "../../components/tienda/Encabezado";
+import FondoImagen from "../../components/comunes/FondoImagen";
+import { FONDO_TIENDA } from "../../utils/data/fondos";
 
-const PRODUCTOS_POR_PAGINA = 21;
+const PRODUCTOS_POR_PAGINA = 34;
 const filtrosIniciales = { busqueda: "", categoriaId: "", marcaId: "", enOferta: false };
 
 function Productos({ onAgregar }) {
@@ -27,30 +29,30 @@ function Productos({ onAgregar }) {
     setPagina(1);
   }
 
-  function cambiarPagina(nuevaPagina) {
-    setPagina(nuevaPagina);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
   return (
-    <Container className="p-4">
-      <Encabezado titulo="Productos"></Encabezado>
-      <CarruselOfertas />
-      <FiltrosCatalogo filtros={filtros} onCambiar={cambiarFiltros} />
-      <EstadoCarga cargando={cargando} error={error} vacio={productos.length === 0}
-        mensajeVacio="No hay productos que coincidan con los filtros.">
-        <p className="text-muted small">{productos.length} productos encontrados</p>
-        <Paginacion paginaActual={pagina} totalPaginas={totalPaginas} onCambiar={cambiarPagina} />
-        <Row className="g-4">
-          {visibles.map((producto) => (
-            <Col xs={12} md={6} lg={4} key={producto.id}>
-              <TarjetaProducto producto={producto} onAgregar={onAgregar} />
-            </Col>
-          ))}
-        </Row>
-        <Paginacion paginaActual={pagina} totalPaginas={totalPaginas} onCambiar={cambiarPagina} />
-      </EstadoCarga>
-    </Container>
+    <FondoImagen imagen={FONDO_TIENDA}>
+      <Container>
+        <div className="bg-white bg-opacity-75 rounded-4 shadow p-3 mb-4">
+          <Encabezado titulo="Productos"></Encabezado>
+          <CarruselOfertas />
+          <FiltrosCatalogo filtros={filtros} onCambiar={cambiarFiltros} />
+        </div>
+
+        <EstadoCarga cargando={cargando} error={error} vacio={productos.length === 0}
+          mensajeVacio="No hay productos que coincidan con los filtros.">
+          <Paginacion paginaActual={pagina} totalPaginas={totalPaginas} onCambiar={setPagina}>
+            <p className="text-white small">{productos.length} productos encontrados</p>
+            <Row className="g-4">
+              {visibles.map((producto) => (
+                <Col xs={12} md={6} lg={4} key={producto.id}>
+                  <TarjetaProducto producto={producto} onAgregar={onAgregar} />
+                </Col>
+              ))}
+            </Row>
+          </Paginacion>
+        </EstadoCarga>
+      </Container>
+    </FondoImagen>
   );
 }
 

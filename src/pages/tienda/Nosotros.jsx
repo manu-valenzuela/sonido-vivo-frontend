@@ -1,21 +1,14 @@
 import { Container, Row, Col } from 'react-bootstrap';
 import TarjetaPilar from '../../components/tienda/TarjetaPilares';
 import Encabezado from "../../components/tienda/Encabezado";
+import FondoImagen from "../../components/comunes/FondoImagen";
 import { HISTORIA, PILARES } from "../../utils/data/nosotros";
+import { FONDO_TIENDA } from "../../utils/data/fondos";
 
 function Nosotros() {
 
   return (
-    <div
-      className="fondo-completo py-4"
-      style={{
-        backgroundImage:
-          "linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url('/img/nosotros/nosotros1.jpg')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed",
-      }}
-    >
+    <FondoImagen imagen={FONDO_TIENDA}>
       <Container>
         <Row className="justify-content-center mb-5">
           <Col lg={7}>
@@ -33,7 +26,7 @@ function Nosotros() {
           ))}
         </Row>
       </Container>
-    </div>
+    </FondoImagen>
   );
 }
 
