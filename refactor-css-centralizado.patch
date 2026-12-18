@@ -1,0 +1,783 @@
+diff --git a/src/components/MapaTienda.jsx b/src/components/MapaTienda.jsx
+index 269edc1..73d5b55 100644
+--- a/src/components/MapaTienda.jsx
++++ b/src/components/MapaTienda.jsx
+@@ -14,7 +14,8 @@ function MapaTienda() {
+           loading="lazy"
+           width={450}
+           height={200}
+-          style={{ maxWidth: 450, width: "100%" }}
++          className="w-100"
++          style={{ maxWidth: 450 }}
+         />
+       <Card.Body>
+         <Card.Text>{DIRECCION}</Card.Text>
+diff --git a/src/components/comunes/FondoImagen.jsx b/src/components/comunes/FondoImagen.jsx
+new file mode 100644
+index 0000000..5e26035
+--- /dev/null
++++ b/src/components/comunes/FondoImagen.jsx
+@@ -0,0 +1,11 @@
++// Fondo de página con una imagen oscurecida, que toca la navegación y el pie de página.
++// La página solo indica la imagen; el aspecto (capa oscura, encuadre, fondo fijo) está en index.css.
++function FondoImagen({ imagen, children }) {
++  return (
++    <div className="fondo-imagen fondo-completo py-4" style={{ "--imagen-fondo": `url(${imagen})` }}>
++      {children}
++    </div>
++  );
++}
++
++export default FondoImagen;
+diff --git a/src/components/comunes/FondoImagen.spec.jsx b/src/components/comunes/FondoImagen.spec.jsx
+new file mode 100644
+index 0000000..c7cdbb0
+--- /dev/null
++++ b/src/components/comunes/FondoImagen.spec.jsx
+@@ -0,0 +1,16 @@
++import { render, screen } from "@testing-library/react";
++import FondoImagen from "./FondoImagen";
++
++describe("FondoImagen", () => {
++  test("muestra el contenido sobre el fondo y entrega la imagen como variable CSS", () => {
++    render(
++      <FondoImagen imagen="/img/fondo.jpg">
++        <p>Contenido de la página</p>
++      </FondoImagen>
++    );
++    const fondo = screen.getByText("Contenido de la página").parentElement;
++
++    expect(fondo).toHaveClass("fondo-imagen", "fondo-completo");
++    expect(fondo.style.getPropertyValue("--imagen-fondo")).toBe("url(/img/fondo.jpg)");
++  });
++});
+diff --git a/src/components/gestion/ListaEditable.jsx b/src/components/gestion/ListaEditable.jsx
+index b8593d3..f0ab8ce 100644
+--- a/src/components/gestion/ListaEditable.jsx
++++ b/src/components/gestion/ListaEditable.jsx
+@@ -57,7 +57,7 @@ function ListaEditable({ titulo, listar, crear, actualizar, eliminar }) {
+           </InputGroup>
+         </Form>
+         <EstadoCarga cargando={cargando} error={error} vacio={elementos.length === 0}>
+-          <ListGroup variant="flush" style={{ maxHeight: "460px", overflowY: "auto" }}>
++          <ListGroup variant="flush" className="lista-desplazable overflow-y-auto">
+             {elementos.map((elemento) => (
+               <ListGroup.Item key={elemento.id} className="d-flex align-items-center gap-2">
+                 {edicion.id === elemento.id ? (
+diff --git a/src/components/gestion/TituloPanel.jsx b/src/components/gestion/TituloPanel.jsx
+new file mode 100644
+index 0000000..f0be71e
+--- /dev/null
++++ b/src/components/gestion/TituloPanel.jsx
+@@ -0,0 +1,14 @@
++// Título de las páginas del panel. Las acciones (por ejemplo, "Nuevo usuario") van a la derecha.
++function TituloPanel({ titulo, subtitulo, children }) {
++  return (
++    <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
++      <div>
++        <h1 className="h3 fw-bold mb-0">{titulo}</h1>
++        {subtitulo && <p className="text-muted mb-0 mt-1">{subtitulo}</p>}
++      </div>
++      {children}
++    </div>
++  );
++}
++
++export default TituloPanel;
+diff --git a/src/components/gestion/TituloPanel.spec.jsx b/src/components/gestion/TituloPanel.spec.jsx
+new file mode 100644
+index 0000000..3915d93
+--- /dev/null
++++ b/src/components/gestion/TituloPanel.spec.jsx
+@@ -0,0 +1,19 @@
++import { render, screen } from "@testing-library/react";
++import TituloPanel from "./TituloPanel";
++
++describe("TituloPanel", () => {
++  test("muestra el título como encabezado principal de la página", () => {
++    render(<TituloPanel titulo="Ventas" />);
++    expect(screen.getByRole("heading", { level: 1, name: "Ventas" })).toBeInTheDocument();
++  });
++
++  test("muestra el subtítulo y las acciones cuando se indican", () => {
++    render(
++      <TituloPanel titulo="Usuarios" subtitulo="3 cuentas registradas">
++        <button>Nuevo usuario</button>
++      </TituloPanel>
++    );
++    expect(screen.getByText("3 cuentas registradas")).toBeInTheDocument();
++    expect(screen.getByRole("button", { name: "Nuevo usuario" })).toBeInTheDocument();
++  });
++});
+diff --git a/src/components/tienda/CarruselOfertas.jsx b/src/components/tienda/CarruselOfertas.jsx
+index 4e9b49b..dda2646 100644
+--- a/src/components/tienda/CarruselOfertas.jsx
++++ b/src/components/tienda/CarruselOfertas.jsx
+@@ -19,13 +19,8 @@ function CarruselOfertas() {
+         {ofertas.map((producto) => (
+           <Carousel.Item key={producto.id}>
+             <div
+-              className="d-flex flex-column justify-content-center align-items-center text-center text-white p-4"
+-              style={{
+-                height: "300px",
+-                backgroundImage: `linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url(${producto.imagen})`,
+-                backgroundSize: "cover",
+-                backgroundPosition: "center",
+-              }}
++              className="diapositiva-oferta d-flex flex-column justify-content-center align-items-center text-center text-white p-4"
++              style={{ "--imagen-fondo": `url(${producto.imagen})` }}
+             >
+               <h4 className="mb-2">{producto.nombre}</h4>
+               <p className="small mb-3">{producto.descripcion}</p>
+diff --git a/src/components/tienda/TarjetaBlog.jsx b/src/components/tienda/TarjetaBlog.jsx
+index 003c6ae..2e1851c 100644
+--- a/src/components/tienda/TarjetaBlog.jsx
++++ b/src/components/tienda/TarjetaBlog.jsx
+@@ -17,7 +17,7 @@ function TarjetaBlog({ blog }) {
+           </Card.Body>
+         </Col>
+         <Col md={4} className="order-1 order-md-2">
+-          <Card.Img src={blog.imagen} alt={blog.titulo} style={{ height: "220px", objectFit: "cover" }} />
++          <Card.Img src={blog.imagen} alt={blog.titulo} className="imagen-tarjeta object-fit-cover" />
+         </Col>
+       </Row>
+     </Card>
+diff --git a/src/components/tienda/TarjetaPilares.jsx b/src/components/tienda/TarjetaPilares.jsx
+index bf7ee53..658e6a0 100644
+--- a/src/components/tienda/TarjetaPilares.jsx
++++ b/src/components/tienda/TarjetaPilares.jsx
+@@ -8,7 +8,7 @@ function TarjetaPilar({ imagen, titulo, descripcion }) {
+       variant="top"
+       src={imagen}
+       alt={titulo}
+-      style={{ height: 130, objectFit: "cover" }}
++      className="imagen-tarjeta-baja object-fit-cover"
+     />
+     <Card.Body className="text-center p-3">
+       <Card.Title as="h3" className="h6 fw-bold">{titulo}</Card.Title>
+diff --git a/src/components/tienda/TarjetaProducto.jsx b/src/components/tienda/TarjetaProducto.jsx
+index 3c95a35..b9634b7 100644
+--- a/src/components/tienda/TarjetaProducto.jsx
++++ b/src/components/tienda/TarjetaProducto.jsx
+@@ -8,8 +8,7 @@ const STOCK_CRITICO = 3;
+ function TarjetaProducto({ producto, onAgregar }) {
+   return (
+     <Card as="article" className="h-100 shadow-sm overflow-hidden">
+-      <Card.Img variant="top" src={producto.imagen} alt={producto.nombre}
+-        style={{ height: "220px", objectFit: "cover" }} />
++      <Card.Img variant="top" src={producto.imagen} alt={producto.nombre} className="imagen-tarjeta object-fit-cover" />
+       <Card.Body className="d-flex flex-column justify-content-between">
+         <div>
+           <div className="d-flex gap-1 flex-wrap mb-2">
+diff --git a/src/index.css b/src/index.css
+index c2b093a..1de55b9 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -1,4 +1,16 @@
+-/* Estilos globales mínimos: la tipografía, los colores y la grilla los aporta Bootstrap */
++/* Estilos propios de Sonido Vivo.
++   La tipografía, los colores, la grilla y la mayoría de las utilidades las aporta Bootstrap.
++   Aquí solo va lo que Bootstrap no trae, agrupado por secciones. */
++
++/* ============================================================
++   1. Estructura de la página
++   ============================================================ */
++
++:root {
++  /* Espacio entre la navegación, el contenido y el pie de página */
++  --espacio-pagina: 1.5rem;
++}
++
+ #root {
+   min-height: 100svh;
+   display: flex;
+@@ -11,23 +23,81 @@
+   padding-block: var(--espacio-pagina);
+ }
+ 
+-/* Espacio entre la navegación, el contenido y el pie de página. Se define una sola vez */
+-:root {
+-  --espacio-pagina: 1.5rem;
+-}
+-
+-/* Para páginas con imagen de fondo que debe tocar la navegación y el pie (por ejemplo, Nosotros) */
++/* Para contenido que debe tocar la navegación y el pie de página (fondos de imagen) */
+ .fondo-completo {
+   margin-block: calc(-1 * var(--espacio-pagina));
+ }
+ 
+-/* Panel de gestión: menú lateral sobrio, en la escala de grises del logo */
++/* ============================================================
++   2. Fondos e imágenes
++   ============================================================ */
++
++/* Fondo de página (componente FondoImagen): capa oscura para que el texto se lea e imagen fija al desplazarse.
++   La imagen llega en la variable --imagen-fondo, porque cambia según la página. */
++.fondo-imagen {
++  background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), var(--imagen-fondo);
++  background-size: cover;
++  background-position: center;
++  background-attachment: fixed;
++}
++
++/* Diapositiva del carrusel de ofertas: imagen del producto oscurecida bajo el texto */
++.diapositiva-oferta {
++  height: 300px;
++  background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), var(--imagen-fondo);
++  background-size: cover;
++  background-position: center;
++}
++
++/* Alturas de imagen. Se combinan con object-fit-cover de Bootstrap para recortar sin deformar */
++.imagen-tarjeta {
++  height: 220px;
++}
++
++.imagen-tarjeta-baja {
++  height: 130px;
++}
++
++.imagen-detalle {
++  max-height: 450px;
++}
++
++.vista-previa {
++  max-height: 170px;
++}
++
++/* ============================================================
++   3. Listas, tablas y textos
++   ============================================================ */
++
++/* Listas largas dentro de una tarjeta. Se combina con overflow-y-auto de Bootstrap */
++.lista-desplazable {
++  max-height: 420px;
++}
++
++/* Columna con un control (lista desplegable o campo con botón) que no debe estrecharse */
++.columna-control {
++  min-width: 170px;
++}
++
++/* Respeta los saltos de línea que escribió el usuario (mensajes de contacto) */
++.texto-con-saltos {
++  white-space: pre-line;
++}
++
++/* ============================================================
++   4. Panel de gestión
++   ============================================================ */
++
++/* Menú lateral sobrio, en la escala de grises del logo */
+ .menu-panel .nav-link {
+   color: var(--bs-body-color);
+ }
++
+ .menu-panel .nav-link:hover {
+   background-color: var(--bs-gray-200);
+ }
++
+ .menu-panel .nav-link.active {
+   background-color: var(--bs-dark);
+   color: var(--bs-white);
+@@ -37,6 +107,7 @@
+ .tarjeta-indicador {
+   transition: border-color 0.15s, box-shadow 0.15s;
+ }
++
+ .tarjeta-indicador:hover {
+   border-color: var(--bs-dark);
+   box-shadow: var(--bs-box-shadow-sm);
+diff --git a/src/pages/gestion/DetalleReporte.jsx b/src/pages/gestion/DetalleReporte.jsx
+index 38f5dc6..ddb6719 100644
+--- a/src/pages/gestion/DetalleReporte.jsx
++++ b/src/pages/gestion/DetalleReporte.jsx
+@@ -5,6 +5,7 @@ import useCargaApi from "../../hooks/useCargaApi";
+ import { obtenerReporte } from "../../services/reporteService";
+ import { formatearFecha, formatearPeriodo } from "../../utils/fecha";
+ import { formatearPrecio, formatearMonto } from "../../utils/precio";
++import TituloPanel from "../../components/gestion/TituloPanel";
+ 
+ function Indicador({ titulo, valor, detalle }) {
+   return (
+@@ -24,7 +25,7 @@ function TablaAlertaStock({ titulo, productos }) {
+   return (
+     <Card className="shadow-sm h-100">
+       <Card.Header className="fw-bold">{titulo} ({productos.length})</Card.Header>
+-      <Card.Body className="p-0" style={{ maxHeight: "360px", overflowY: "auto" }}>
++      <Card.Body className="lista-desplazable overflow-y-auto p-0">
+         <Table size="sm" className="mb-0 align-middle">
+           <thead><tr><th>ID</th><th>Producto</th><th className="text-end">Precio</th><th className="text-end">Stock</th></tr></thead>
+           <tbody>
+@@ -48,10 +49,8 @@ function DetalleReporte({ base }) {
+       <EstadoCarga cargando={cargando} error={error}>
+         {r && (
+           <>
+-            <h1 className="h3 fw-bold mb-1">{r.titulo}</h1>
+-            <p className="text-muted">
+-              Reporte #{r.id} · emitido el {formatearFecha(r.fechaEmision)} por {r.emitidoPor} · período: {formatearPeriodo(r.fechaInicio, r.fechaFin)}
+-            </p>
++            <TituloPanel titulo={r.titulo}
++              subtitulo={`Reporte #${r.id} · emitido el ${formatearFecha(r.fechaEmision)} por ${r.emitidoPor} · período: ${formatearPeriodo(r.fechaInicio, r.fechaFin)}`} />
+ 
+             <h2 className="h5 fw-bold mt-4 mb-3">Ventas</h2>
+             <Row className="g-3">
+diff --git a/src/pages/gestion/FormularioBlog.jsx b/src/pages/gestion/FormularioBlog.jsx
+index af90f0f..6adbd45 100644
+--- a/src/pages/gestion/FormularioBlog.jsx
++++ b/src/pages/gestion/FormularioBlog.jsx
+@@ -7,6 +7,7 @@ import useAccionApi from "../../hooks/useAccionApi";
+ import useFormulario from "../../hooks/useFormulario";
+ import { obtenerBlog, crearBlog, actualizarBlog } from "../../services/blogService";
+ import { validarBlog } from "../../utils/validaciones/validarBlog";
++import TituloPanel from "../../components/gestion/TituloPanel";
+ 
+ const vacio = {
+   titulo: "", resumen: "", imagen: "", parrafo1: "", subtitulo1: "",
+@@ -43,7 +44,7 @@ function FormularioBlog({ base }) {
+ 
+   return (
+     <>
+-      <h1 className="h3 fw-bold mb-4">{id ? "Editar" : "Nuevo"} artículo</h1>
++      <TituloPanel titulo={`${id ? "Editar" : "Nuevo"} artículo`} />
+       <AlertaResultado error={errorCarga || accion.error} onCerrar={accion.limpiar} />
+       <Card className="shadow-sm">
+         <Card.Body>
+@@ -53,7 +54,7 @@ function FormularioBlog({ base }) {
+             <CampoTexto nombre="imagen" etiqueta="URL de la imagen" maxLength={500} {...propsCampo}
+               ayuda="Dirección web de la imagen principal del artículo." />
+             {datos.imagen && !errores.imagen && (
+-              <Image src={datos.imagen} alt="Vista previa" rounded className="mb-3" style={{ maxHeight: "160px" }} />
++              <Image src={datos.imagen} alt="Vista previa" rounded className="vista-previa mb-3" />
+             )}
+             <CampoTexto nombre="parrafo1" etiqueta="Párrafo 1" multilinea filas={4} {...propsCampo} />
+             <CampoTexto nombre="subtitulo1" etiqueta="Subtítulo 1" maxLength={200} {...propsCampo} />
+diff --git a/src/pages/gestion/FormularioProducto.jsx b/src/pages/gestion/FormularioProducto.jsx
+index 65685cd..1725f3a 100644
+--- a/src/pages/gestion/FormularioProducto.jsx
++++ b/src/pages/gestion/FormularioProducto.jsx
+@@ -11,6 +11,7 @@ import { obtenerProducto, crearProducto, actualizarProducto } from "../../servic
+ import { listarCategorias } from "../../services/categoriaService";
+ import { listarMarcas } from "../../services/marcaService";
+ import { validarProducto } from "../../utils/validaciones/validarProducto";
++import TituloPanel from "../../components/gestion/TituloPanel";
+ 
+ const vacio = {
+   id: "", nombre: "", categoriaId: "", marcaId: "", precio: "", stock: "",
+@@ -65,7 +66,7 @@ function FormularioProducto({ base }) {
+ 
+   return (
+     <>
+-      <h1 className="h3 fw-bold mb-4">{id ? `Editar producto ${id}` : "Nuevo producto"}</h1>
++      <TituloPanel titulo={id ? `Editar producto ${id}` : "Nuevo producto"} />
+       <AlertaResultado error={errorCarga || accion.error} onCerrar={accion.limpiar} />
+       <Card className="shadow-sm">
+         <Card.Body>
+@@ -87,7 +88,7 @@ function FormularioProducto({ base }) {
+                 <CampoTexto nombre="descripcion" etiqueta="Descripción (opcional)" multilinea filas={4} maxLength={500} {...propsCampo} />
+                 <CampoTexto nombre="imagen" etiqueta="URL de la imagen (opcional)" maxLength={500} {...propsCampo} />
+                 {datos.imagen && (
+-                  <Image src={datos.imagen} alt="Vista previa" rounded className="mb-3" style={{ maxHeight: "180px" }} />
++                  <Image src={datos.imagen} alt="Vista previa" rounded className="vista-previa mb-3" />
+                 )}
+               </Col>
+             </Row>
+diff --git a/src/pages/gestion/FormularioUsuario.jsx b/src/pages/gestion/FormularioUsuario.jsx
+index f7deb23..07dca00 100644
+--- a/src/pages/gestion/FormularioUsuario.jsx
++++ b/src/pages/gestion/FormularioUsuario.jsx
+@@ -15,6 +15,7 @@ import useFormulario from "../../hooks/useFormulario";
+ import { obtenerUsuario, crearUsuario, actualizarUsuario } from "../../services/usuarioService";
+ import { validarUsuario } from "../../utils/validaciones/validarUsuario";
+ import { ROLES } from "../../utils/roles";
++import TituloPanel from "../../components/gestion/TituloPanel";
+ 
+ const vacio = {
+   nombre: "", apellidos: "", run: "", email: "", contrasena: "", telefono: "",
+@@ -65,7 +66,7 @@ function FormularioUsuario({ base }) {
+ 
+   return (
+     <>
+-      <h1 className="h3 fw-bold mb-4">{id ? "Editar" : "Nuevo"} usuario</h1>
++      <TituloPanel titulo={`${id ? "Editar" : "Nuevo"} usuario`} />
+       <AlertaResultado error={errorCarga || accion.error} onCerrar={accion.limpiar} />
+       <Card className="shadow-sm">
+         <Card.Body>
+diff --git a/src/pages/gestion/GestionBlog.jsx b/src/pages/gestion/GestionBlog.jsx
+index 64586a0..5625f6b 100644
+--- a/src/pages/gestion/GestionBlog.jsx
++++ b/src/pages/gestion/GestionBlog.jsx
+@@ -8,6 +8,7 @@ import useAccionApi from "../../hooks/useAccionApi";
+ import useCargaApi from "../../hooks/useCargaApi";
+ import { listarBlogs, eliminarBlog } from "../../services/blogService";
+ import { formatearFecha } from "../../utils/fecha";
++import TituloPanel from "../../components/gestion/TituloPanel";
+ 
+ function GestionBlog({ base, esAdmin = false }) {
+   const { datos, cargando, error, recargar } = useCargaApi(listarBlogs);
+@@ -23,10 +24,9 @@ function GestionBlog({ base, esAdmin = false }) {
+ 
+   return (
+     <>
+-      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+-        <h1 className="h3 fw-bold mb-0">Blog</h1>
++      <TituloPanel titulo="Blog">
+         <Button variant="dark" as={Link} to={`${base}/blog/nuevo`}>Nuevo artículo</Button>
+-      </div>
++      </TituloPanel>
+       <AlertaResultado error={accion.error} exito={accion.exito} onCerrar={accion.limpiar} />
+       <EstadoCarga cargando={cargando} error={error} vacio={blogs.length === 0} mensajeVacio="Aún no hay artículos.">
+         <Table responsive hover className="align-middle">
+diff --git a/src/pages/gestion/GestionBoletas.jsx b/src/pages/gestion/GestionBoletas.jsx
+index f54cfbb..4783fce 100644
+--- a/src/pages/gestion/GestionBoletas.jsx
++++ b/src/pages/gestion/GestionBoletas.jsx
+@@ -9,6 +9,7 @@ import { listarBoletas } from "../../services/boletaService";
+ import { ESTADOS_BOLETA } from "../../utils/estados";
+ import { formatearPrecio } from "../../utils/precio";
+ import { formatearFecha } from "../../utils/fecha";
++import TituloPanel from "../../components/gestion/TituloPanel";
+ 
+ function GestionBoletas() {
+   const [estado, setEstado] = useState("");
+@@ -18,7 +19,7 @@ function GestionBoletas() {
+ 
+   return (
+     <>
+-      <h1 className="h3 fw-bold mb-4">Boletas</h1>
++      <TituloPanel titulo="Boletas" />
+       <FiltroEstado id="filtroBoletas" valor={estado} catalogo={ESTADOS_BOLETA} onCambiar={setEstado} />
+       <EstadoCarga cargando={cargando} error={error} vacio={boletas.length === 0} mensajeVacio="No hay boletas para mostrar.">
+         <Table responsive hover className="align-middle">
+diff --git a/src/pages/gestion/GestionCategoriasMarcas.jsx b/src/pages/gestion/GestionCategoriasMarcas.jsx
+index 2637694..c4a14d1 100644
+--- a/src/pages/gestion/GestionCategoriasMarcas.jsx
++++ b/src/pages/gestion/GestionCategoriasMarcas.jsx
+@@ -2,11 +2,12 @@ import { Col, Row } from "react-bootstrap";
+ import ListaEditable from "../../components/gestion/ListaEditable";
+ import { listarCategorias, crearCategoria, actualizarCategoria, eliminarCategoria } from "../../services/categoriaService";
+ import { listarMarcas, crearMarca, actualizarMarca, eliminarMarca } from "../../services/marcaService";
++import TituloPanel from "../../components/gestion/TituloPanel";
+ 
+ function GestionCategoriasMarcas() {
+   return (
+     <>
+-      <h1 className="h3 fw-bold mb-4">Categorías y marcas</h1>
++      <TituloPanel titulo="Categorías y marcas" />
+       <Row className="g-4">
+         <Col lg={6}>
+           <ListaEditable titulo="Categorías" listar={listarCategorias} crear={crearCategoria}
+diff --git a/src/pages/gestion/GestionInventario.jsx b/src/pages/gestion/GestionInventario.jsx
+index 68817a5..ae8cbc0 100644
+--- a/src/pages/gestion/GestionInventario.jsx
++++ b/src/pages/gestion/GestionInventario.jsx
+@@ -8,6 +8,7 @@ import useCargaApi from "../../hooks/useCargaApi";
+ import useAccionApi from "../../hooks/useAccionApi";
+ import { listarProductos, actualizarInventario } from "../../services/productoService";
+ import { formatearPrecio } from "../../utils/precio";
++import TituloPanel from "../../components/gestion/TituloPanel";
+ 
+ const POR_PAGINA = 20;
+ const STOCK_CRITICO = 3;
+@@ -27,7 +28,7 @@ function FilaInventario({ producto, procesando, onGuardar }) {
+         {producto.stock === 0 && <Badge bg="danger">Sin stock</Badge>}
+         {producto.stock > 0 && producto.stock <= STOCK_CRITICO && <Badge bg="warning" text="dark">Crítico</Badge>}
+       </td>
+-      <td style={{ minWidth: "170px" }}>
++      <td className="columna-control">
+         <InputGroup size="sm">
+           <Form.Control type="number" min="0" step="1" value={stock} isInvalid={!valido}
+             aria-label={`Stock de ${producto.nombre}`} onChange={(e) => setStock(e.target.value)} />
+@@ -58,7 +59,7 @@ function GestionInventario() {
+ 
+   return (
+     <>
+-      <h1 className="h3 fw-bold mb-4">Inventario</h1>
++      <TituloPanel titulo="Inventario" />
+       <FiltrosCatalogo filtros={filtros} onCambiar={(nuevos) => { setFiltros(nuevos); setPagina(1); }} />
+       <AlertaResultado error={accion.error} exito={accion.exito} onCerrar={accion.limpiar} />
+       <EstadoCarga cargando={cargando} error={error} vacio={productos.length === 0} mensajeVacio="No hay productos con estos filtros.">
+diff --git a/src/pages/gestion/GestionMensajes.jsx b/src/pages/gestion/GestionMensajes.jsx
+index 50b743e..42e25e6 100644
+--- a/src/pages/gestion/GestionMensajes.jsx
++++ b/src/pages/gestion/GestionMensajes.jsx
+@@ -10,6 +10,7 @@ import useAccionApi from "../../hooks/useAccionApi";
+ import { listarMensajes, cambiarEstadoMensaje, eliminarMensaje } from "../../services/contactoService";
+ import { ESTADOS_CONTACTO } from "../../utils/estados";
+ import { formatearFecha } from "../../utils/fecha";
++import TituloPanel from "../../components/gestion/TituloPanel";
+ 
+ function GestionMensajes({ esAdmin = false }) {
+   const [estado, setEstado] = useState("");
+@@ -33,7 +34,7 @@ function GestionMensajes({ esAdmin = false }) {
+ 
+   return (
+     <>
+-      <h1 className="h3 fw-bold mb-4">Mensajes de contacto</h1>
++      <TituloPanel titulo="Mensajes de contacto" />
+       <FiltroEstado id="filtroMensajes" valor={estado} catalogo={ESTADOS_CONTACTO} onCambiar={setEstado} />
+       <AlertaResultado error={accion.error} exito={accion.exito} onCerrar={accion.limpiar} />
+       <EstadoCarga cargando={cargando} error={error} vacio={mensajes.length === 0} mensajeVacio="No hay mensajes con este estado.">
+@@ -47,7 +48,7 @@ function GestionMensajes({ esAdmin = false }) {
+                 <td>{formatearFecha(mensaje.fecha)}</td>
+                 <td>{mensaje.nombre} {mensaje.apellidos}<br /><small className="text-muted">{mensaje.email}</small></td>
+                 <td><EstadoBadge estado={mensaje.estado} catalogo={ESTADOS_CONTACTO} /></td>
+-                <td style={{ minWidth: "160px" }}>
++                <td className="columna-control">
+                   <Form.Select size="sm" value={mensaje.estado} disabled={accion.procesando}
+                     aria-label={`Estado del mensaje de ${mensaje.nombre}`}
+                     onChange={(e) => cambiarEstado(mensaje, e.target.value)}>
+@@ -79,7 +80,7 @@ function GestionMensajes({ esAdmin = false }) {
+         </Modal.Header>
+         <Modal.Body>
+           <p className="text-muted small mb-2">{mensajeVisible?.email} · {formatearFecha(mensajeVisible?.fecha)}</p>
+-          <p style={{ whiteSpace: "pre-line" }}>{mensajeVisible?.mensaje}</p>
++          <p className="texto-con-saltos">{mensajeVisible?.mensaje}</p>
+         </Modal.Body>
+       </Modal>
+     </>
+diff --git a/src/pages/gestion/GestionProductos.jsx b/src/pages/gestion/GestionProductos.jsx
+index 022c507..7585b06 100644
+--- a/src/pages/gestion/GestionProductos.jsx
++++ b/src/pages/gestion/GestionProductos.jsx
+@@ -10,6 +10,7 @@ import useCargaApi from "../../hooks/useCargaApi";
+ import useAccionApi from "../../hooks/useAccionApi";
+ import { listarProductos, eliminarProducto } from "../../services/productoService";
+ import { formatearPrecio } from "../../utils/precio";
++import TituloPanel from "../../components/gestion/TituloPanel";
+ 
+ const POR_PAGINA = 20;
+ const filtrosIniciales = { busqueda: "", categoriaId: "", marcaId: "", enOferta: false };
+@@ -33,10 +34,9 @@ function GestionProductos({ base }) {
+ 
+   return (
+     <>
+-      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+-        <h1 className="h3 fw-bold mb-0">Productos</h1>
++      <TituloPanel titulo="Productos">
+         <Button variant="dark" as={Link} to={`${base}/productos/nuevo`}>Nuevo producto</Button>
+-      </div>
++      </TituloPanel>
+       <FiltrosCatalogo filtros={filtros} onCambiar={(nuevos) => { setFiltros(nuevos); setPagina(1); }} />
+       <AlertaResultado error={accion.error} exito={accion.exito} onCerrar={accion.limpiar} />
+       <EstadoCarga cargando={cargando} error={error} vacio={productos.length === 0} mensajeVacio="No hay productos con estos filtros.">
+diff --git a/src/pages/gestion/GestionReportes.jsx b/src/pages/gestion/GestionReportes.jsx
+index b4ce014..9d89ffe 100644
+--- a/src/pages/gestion/GestionReportes.jsx
++++ b/src/pages/gestion/GestionReportes.jsx
+@@ -11,6 +11,7 @@ import useFormulario from "../../hooks/useFormulario";
+ import { generarReporte, listarReportes, eliminarReporte } from "../../services/reporteService";
+ import { validarReporte } from "../../utils/validaciones/validarReporte";
+ import { formatearFecha, formatearPeriodo } from "../../utils/fecha";
++import TituloPanel from "../../components/gestion/TituloPanel";
+ 
+ const vacio = { titulo: "", fechaInicio: "", fechaFin: "" };
+ 
+@@ -47,7 +48,7 @@ function GestionReportes({ base }) {
+ 
+   return (
+     <>
+-      <h1 className="h3 fw-bold mb-4">Reportes</h1>
++      <TituloPanel titulo="Reportes" />
+       <Card className="shadow-sm mb-4">
+         <Card.Header className="fw-bold">Generar reporte</Card.Header>
+         <Card.Body>
+diff --git a/src/pages/gestion/GestionUsuarios.jsx b/src/pages/gestion/GestionUsuarios.jsx
+index a3d85df..2b5dbbd 100644
+--- a/src/pages/gestion/GestionUsuarios.jsx
++++ b/src/pages/gestion/GestionUsuarios.jsx
+@@ -8,6 +8,7 @@ import useCargaApi from "../../hooks/useCargaApi";
+ import useAccionApi from "../../hooks/useAccionApi";
+ import { listarUsuarios, cambiarEstadoUsuario } from "../../services/usuarioService";
+ import { ROLES } from "../../utils/roles";
++import TituloPanel from "../../components/gestion/TituloPanel";
+ 
+ function coincide(usuario, texto) {
+   const busqueda = texto.trim().toLowerCase();
+@@ -34,10 +35,9 @@ function GestionUsuarios({ base, esAdmin = false, emailSesion }) {
+ 
+   return (
+     <>
+-      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+-        <h1 className="h3 fw-bold mb-0">Usuarios</h1>
++      <TituloPanel titulo="Usuarios">
+         {esAdmin && <Button variant="dark" as={Link} to={`${base}/usuarios/nuevo`}>Nuevo usuario</Button>}
+-      </div>
++      </TituloPanel>
+       <Row className="g-2 mb-3">
+         <Col md={6}>
+           <Form.Control type="search" placeholder="Buscar por nombre, email o RUN" aria-label="Buscar usuario"
+diff --git a/src/pages/gestion/GestionVentas.jsx b/src/pages/gestion/GestionVentas.jsx
+index e647664..17e081b 100644
+--- a/src/pages/gestion/GestionVentas.jsx
++++ b/src/pages/gestion/GestionVentas.jsx
+@@ -12,6 +12,7 @@ import { listarVentas, cambiarEstadoVenta, anularVenta } from "../../services/ve
+ import { ESTADOS_VENTA, TIPOS_DESPACHO, siguienteEstadoVenta } from "../../utils/estados";
+ import { formatearPrecio } from "../../utils/precio";
+ import { formatearFecha } from "../../utils/fecha";
++import TituloPanel from "../../components/gestion/TituloPanel";
+ 
+ const NO_ANULABLES = ["ANULADA", "RECHAZADA"];
+ 
+@@ -39,7 +40,7 @@ function GestionVentas({ esAdmin = false }) {
+ 
+   return (
+     <>
+-      <h1 className="h3 fw-bold mb-4">Ventas</h1>
++      <TituloPanel titulo="Ventas" />
+       <FiltroEstado id="filtroVentas" valor={estado} catalogo={ESTADOS_VENTA} onCambiar={setEstado} />
+       <AlertaResultado error={accion.error} exito={accion.exito} onCerrar={accion.limpiar} />
+       <EstadoCarga cargando={cargando} error={error} vacio={ventas.length === 0} mensajeVacio="No hay ventas con este estado.">
+diff --git a/src/pages/gestion/ResumenGestion.jsx b/src/pages/gestion/ResumenGestion.jsx
+index 8151ce3..3d01bec 100644
+--- a/src/pages/gestion/ResumenGestion.jsx
++++ b/src/pages/gestion/ResumenGestion.jsx
+@@ -4,6 +4,7 @@ import useCargaApi from "../../hooks/useCargaApi";
+ import { listarVentas } from "../../services/ventaService";
+ import { listarMensajes } from "../../services/contactoService";
+ import { listarProductos } from "../../services/productoService";
++import TituloPanel from "../../components/gestion/TituloPanel";
+ 
+ const STOCK_CRITICO = 3;
+ 
+@@ -26,7 +27,7 @@ function TarjetaIndicador({ titulo, consulta, contar, ruta }) {
+ function ResumenGestion({ base }) {
+   return (
+     <>
+-      <h1 className="h3 fw-bold mb-4">Resumen</h1>
++      <TituloPanel titulo="Resumen" />
+       <Row className="g-3">
+         <TarjetaIndicador titulo="Ventas por preparar" ruta={`${base}/ventas`}
+           consulta={() => listarVentas("PAGADA")} contar={(ventas) => ventas.length} />
+diff --git a/src/pages/tienda/DetalleBlog.jsx b/src/pages/tienda/DetalleBlog.jsx
+index b7ec797..94a6431 100644
+--- a/src/pages/tienda/DetalleBlog.jsx
++++ b/src/pages/tienda/DetalleBlog.jsx
+@@ -22,7 +22,7 @@ function DetalleBlog() {
+                 </header>
+ 
+                 <Image src={blog.imagen} alt={blog.titulo} fluid rounded
+-                  className="w-100 mb-4 shadow-sm" style={{ maxHeight: "420px", objectFit: "cover" }} />
++                  className="imagen-detalle object-fit-cover w-100 mb-4 shadow-sm" />
+ 
+                 <div className="fs-5 mb-5">
+                   <p className="mb-4">{blog.parrafo1}</p>
+diff --git a/src/pages/tienda/DetalleProducto.jsx b/src/pages/tienda/DetalleProducto.jsx
+index 673e661..75a0b9d 100644
+--- a/src/pages/tienda/DetalleProducto.jsx
++++ b/src/pages/tienda/DetalleProducto.jsx
+@@ -18,7 +18,7 @@ function DetalleProducto({ onAgregar }) {
+           <Row className="align-items-center">
+             <Col xs={12} md={6} className="mb-4 mb-md-0">
+               <Image src={producto.imagen} alt={producto.nombre} rounded fluid
+-                className="shadow-sm w-100" style={{ maxHeight: "450px", objectFit: "cover" }} />
++                className="imagen-detalle object-fit-cover shadow-sm w-100" />
+             </Col>
+             <Col xs={12} md={6}>
+               <div className="d-flex gap-1 mb-2">
+diff --git a/src/pages/tienda/Nosotros.jsx b/src/pages/tienda/Nosotros.jsx
+index 2f0f39e..3de139a 100644
+--- a/src/pages/tienda/Nosotros.jsx
++++ b/src/pages/tienda/Nosotros.jsx
+@@ -1,21 +1,14 @@
+ import { Container, Row, Col } from 'react-bootstrap';
+ import TarjetaPilar from '../../components/tienda/TarjetaPilares';
+ import Encabezado from "../../components/tienda/Encabezado";
++import FondoImagen from "../../components/comunes/FondoImagen";
+ import { HISTORIA, PILARES } from "../../utils/data/nosotros";
++import { FONDO_TIENDA } from "../../utils/data/fondos";
+ 
+ function Nosotros() {
+ 
+   return (
+-    <div
+-      className="fondo-completo py-4"
+-      style={{
+-        backgroundImage:
+-          "linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url('/img/nosotros/nosotros1.jpg')",
+-        backgroundSize: "cover",
+-        backgroundPosition: "center",
+-        backgroundAttachment: "fixed",
+-      }}
+-    >
++    <FondoImagen imagen={FONDO_TIENDA}>
+       <Container>
+         <Row className="justify-content-center mb-5">
+           <Col lg={7}>
+@@ -33,7 +26,7 @@ function Nosotros() {
+           ))}
+         </Row>
+       </Container>
+-    </div>
++    </FondoImagen>
+   );
+ }
+ 
+diff --git a/src/pages/tienda/Productos.jsx b/src/pages/tienda/Productos.jsx
+index 142eec5..5256b6c 100644
+--- a/src/pages/tienda/Productos.jsx
++++ b/src/pages/tienda/Productos.jsx
+@@ -8,6 +8,8 @@ import Paginacion from "../../components/comunes/Paginacion";
+ import useCargaApi from "../../hooks/useCargaApi";
+ import { listarProductos } from "../../services/productoService";
+ import Encabezado from "../../components/tienda/Encabezado";
++import FondoImagen from "../../components/comunes/FondoImagen";
++import { FONDO_TIENDA } from "../../utils/data/fondos";
+ 
+ const PRODUCTOS_POR_PAGINA = 34;
+ const filtrosIniciales = { busqueda: "", categoriaId: "", marcaId: "", enOferta: false };
+@@ -33,24 +35,28 @@ function Productos({ onAgregar }) {
+   }
+ 
+   return (
+-    <Container className="p-4">
+-      <Encabezado titulo="Productos"></Encabezado>
+-      <CarruselOfertas />
+-      <FiltrosCatalogo filtros={filtros} onCambiar={cambiarFiltros} />
+-
+-      <EstadoCarga cargando={cargando} error={error} vacio={productos.length === 0}
+-        mensajeVacio="No hay productos que coincidan con los filtros.">
+-        <p className="text-muted small">{productos.length} productos encontrados</p>
+-        <Row className="g-4">
+-          {visibles.map((producto) => (
+-            <Col xs={12} md={6} lg={4} key={producto.id}>
+-              <TarjetaProducto producto={producto} onAgregar={onAgregar} />
+-            </Col>
+-          ))}
+-        </Row>
+-        <Paginacion paginaActual={pagina} totalPaginas={totalPaginas} onCambiar={cambiarPagina} />
+-      </EstadoCarga>
+-    </Container>
++    <FondoImagen imagen={FONDO_TIENDA}>
++      <Container>
++        <div className="bg-white bg-opacity-75 rounded-4 shadow p-3 mb-4">
++          <Encabezado titulo="Productos"></Encabezado>
++          <CarruselOfertas />
++          <FiltrosCatalogo filtros={filtros} onCambiar={cambiarFiltros} />
++        </div>
++
++        <EstadoCarga cargando={cargando} error={error} vacio={productos.length === 0}
++          mensajeVacio="No hay productos que coincidan con los filtros.">
++          <p className="text-white small">{productos.length} productos encontrados</p>
++          <Row className="g-4">
++            {visibles.map((producto) => (
++              <Col xs={12} md={6} lg={4} key={producto.id}>
++                <TarjetaProducto producto={producto} onAgregar={onAgregar} />
++              </Col>
++            ))}
++          </Row>
++          <Paginacion paginaActual={pagina} totalPaginas={totalPaginas} onCambiar={cambiarPagina} />
++        </EstadoCarga>
++      </Container>
++    </FondoImagen>
+   );
+ }
+ 
+diff --git a/src/utils/data/fondos.js b/src/utils/data/fondos.js
+new file mode 100644
+index 0000000..317997d
+--- /dev/null
++++ b/src/utils/data/fondos.js
+@@ -0,0 +1,2 @@
++// Imágenes de fondo de las páginas que usan el componente FondoImagen
++export const FONDO_TIENDA = "/img/nosotros/nosotros1.jpg";
