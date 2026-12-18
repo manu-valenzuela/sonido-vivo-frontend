@@ -37,10 +37,10 @@ function Productos({ onAgregar }) {
       <Encabezado titulo="Productos"></Encabezado>
       <CarruselOfertas />
       <FiltrosCatalogo filtros={filtros} onCambiar={cambiarFiltros} />
-
       <EstadoCarga cargando={cargando} error={error} vacio={productos.length === 0}
         mensajeVacio="No hay productos que coincidan con los filtros.">
         <p className="text-muted small">{productos.length} productos encontrados</p>
+        <Paginacion paginaActual={pagina} totalPaginas={totalPaginas} onCambiar={cambiarPagina} />
         <Row className="g-4">
           {visibles.map((producto) => (
             <Col xs={12} md={6} lg={4} key={producto.id}>
