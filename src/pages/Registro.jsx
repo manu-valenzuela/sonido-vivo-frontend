@@ -10,6 +10,7 @@ import CampoContrasena from "../components/form/CampoContrasena";
 import { validarRegistro } from "../utils/validarRegistro";
 import { registrarCliente } from "../services/usuarioService";
 import Encabezado from "../components/Encabezado";
+import useFormulario from "../hooks/useFormulario";
 
 const inicial = {
   nombre: "",
@@ -23,22 +24,17 @@ const inicial = {
 };
 
 function Registro() {
-  const [datos, setDatos] = useState(inicial);
-  const [errores, setErrores] = useState({});
+  const { datos, errores, actualizarCampo, validarAlSalir, validarTodo, reiniciar } = useFormulario(
+    inicial,
+    validarRegistro
+  );
   const [errorApi, setErrorApi] = useState("");
   const [registrado, setRegistrado] = useState(false);
   const [enviando, setEnviando] = useState(false);
 
-  function cambiar(evento) {
-    const { name, value } = evento.target;
-    setDatos((actual) => ({ ...actual, [name]: value }));
-  }
-
   async function enviar(evento) {
     evento.preventDefault();
-    const nuevosErrores = validarRegistro(datos);
-    setErrores(nuevosErrores);
-    if (Object.keys(nuevosErrores).length > 0) return;
+        if (!validarTodo()) return;
 
     setEnviando(true);
     setErrorApi("");
@@ -51,7 +47,7 @@ function Registro() {
         comunaId: Number(datos.comunaId),
       });
       setRegistrado(true);
-      setDatos(inicial);
+    
     } catch (e) {
       setErrorApi(e.message);
     } finally {
@@ -72,13 +68,13 @@ function Registro() {
                 </Alert>
               )}
               {errorApi && <Alert variant="danger">{errorApi}</Alert>}
-              <Form onSubmit={enviar} noValidate>
-                <CampoNombreYApellido datos={datos} errores={errores} onChange={cambiar} />
-                <CampoRun datos={datos} errores={errores} onChange={cambiar} />
-                <CampoRegionYComuna datos={datos} errores={errores} onChange={cambiar} />
-                <CampoDireccion datos={datos} errores={errores} onChange={cambiar} />
-                <CampoEmail datos={datos} errores={errores} onChange={cambiar} />
-                <CampoContrasena datos={datos} errores={errores} onChange={cambiar} />
+              <Form onSubmit={enviar} onBlur={validarAlSalir} noValidate>
+                <CampoNombreYApellido datos={datos} errores={errores} onChange={actualizarCampo} />
+                <CampoRun datos={datos} errores={errores} onChange={actualizarCampo} />
+                <CampoRegionYComuna datos={datos} errores={errores} onChange={actualizarCampo} />
+                <CampoDireccion datos={datos} errores={errores} onChange={actualizarCampo} />
+                <CampoEmail datos={datos} errores={errores} onChange={actualizarCampo} />
+                <CampoContrasena datos={datos} errores={errores} onChange={actualizarCampo} />
                 <Button type="submit" className="w-100" disabled={enviando}>
                   {enviando ? "Registrando..." : "Registrarme"}
                 </Button>
