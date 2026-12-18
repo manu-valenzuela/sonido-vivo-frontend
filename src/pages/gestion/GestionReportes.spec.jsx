@@ -83,4 +83,16 @@ describe("GestionReportes", () => {
     expect(eliminarReporte).toHaveBeenCalledWith(1);
     expect(await screen.findByText("Reporte #1 eliminado.")).toBeInTheDocument();
   });
+
+  test("avisa del rango invertido al salir del campo de término", async () => {
+    const usuario = userEvent.setup();
+    renderizar();
+
+    await usuario.type(screen.getByLabelText("Desde (opcional)"), "2026-12-31");
+    await usuario.type(screen.getByLabelText("Hasta (opcional)"), "2026-01-01");
+    expect(screen.queryByText("La fecha de término no puede ser anterior a la de inicio")).not.toBeInTheDocument();
+    await usuario.tab();
+
+    expect(screen.getByText("La fecha de término no puede ser anterior a la de inicio")).toBeInTheDocument();
+  });
 });

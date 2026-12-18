@@ -89,4 +89,17 @@ describe("FormularioBlog", () => {
 
     expect(await screen.findByText("No se poseen permisos para realizar esta operación")).toBeInTheDocument();
   });
+
+  test("al editar, los campos cargados no muestran alertas hasta que el usuario los cambia", async () => {
+    obtenerBlog.mockResolvedValue({ id: 4, fecha: "2026-12-17T10:00:00", ...articulo });
+    renderizar("/admin/blog/4/editar");
+    await waitFor(() => expect(screen.getByLabelText("Título")).toHaveValue("Cuidar tus cuerdas"));
+
+    fireEvent.blur(screen.getByLabelText("Título"));
+    expect(screen.queryByText("El título es obligatorio")).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("URL de la imagen"), { target: { value: "imagen.jpg" } });
+    fireEvent.blur(screen.getByLabelText("URL de la imagen"));
+    expect(screen.getByText("La imagen debe ser una URL (http, https o una ruta que empiece con /)")).toBeInTheDocument();
+  });
 });

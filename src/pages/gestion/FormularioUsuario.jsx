@@ -11,6 +11,7 @@ import CampoTexto from "../../components/form/CampoTexto";
 import CampoSelect from "../../components/form/CampoSelect";
 import AlertaResultado from "../../components/comunes/AlertaResultado";
 import useAccionApi from "../../hooks/useAccionApi";
+import useFormulario from "../../hooks/useFormulario";
 import { obtenerUsuario, crearUsuario, actualizarUsuario } from "../../services/usuarioService";
 import { validarUsuario } from "../../utils/validarUsuario";
 import { ROLES } from "../../utils/roles";
@@ -25,32 +26,27 @@ const OPCIONES_ROL = Object.values(ROLES).map((rol) => ({ valor: rol, texto: rol
 function FormularioUsuario({ base }) {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [datos, setDatos] = useState(vacio);
-  const [errores, setErrores] = useState({});
+  const { datos, errores, actualizarCampo, validarAlSalir, validarTodo, cargarDatos } = useFormulario(
+    vacio,
+    (valores) => validarUsuario(valores, Boolean(id))
+  );
   const [errorCarga, setErrorCarga] = useState("");
   const accion = useAccionApi();
 
   useEffect(() => {
     if (!id) return;
     obtenerUsuario(id)
-      .then((u) => setDatos({
+      .then((u) => cargarDatos({
         nombre: u.nombre, apellidos: u.apellidos, run: u.run, email: u.email, contrasena: "",
         telefono: u.telefono ?? "", regionId: String(u.regionId), comunaId: String(u.comunaId),
         direccion: u.direccion, rol: u.rol, activo: u.activo,
       }))
       .catch((e) => setErrorCarga(e.message));
-  }, [id]);
-
-  function cambiar(evento) {
-    const { name, value, type, checked } = evento.target;
-    setDatos((actual) => ({ ...actual, [name]: type === "checkbox" ? checked : value }));
-  }
+  }, [id, cargarDatos]);
 
   async function enviar(evento) {
     evento.preventDefault();
-    const nuevosErrores = validarUsuario(datos, Boolean(id));
-    setErrores(nuevosErrores);
-    if (Object.keys(nuevosErrores).length > 0) return;
+    if (!validarTodo()) return;
 
     const cuerpo = {
       ...datos,
@@ -65,7 +61,7 @@ function FormularioUsuario({ base }) {
     if (listo) navigate(`${base}/usuarios`);
   }
 
-  const propsCampo = { datos, errores, onChange: cambiar };
+  const propsCampo = { datos, errores, onChange: actualizarCampo };
 
   return (
     <>
@@ -73,7 +69,7 @@ function FormularioUsuario({ base }) {
       <AlertaResultado error={errorCarga || accion.error} onCerrar={accion.limpiar} />
       <Card className="shadow-sm">
         <Card.Body>
-          <Form onSubmit={enviar} noValidate>
+          <Form onSubmit={enviar} onBlur={validarAlSalir} noValidate>
             <Row>
               <Col md={6}>
                 <CampoNombreYApellido {...propsCampo} />
@@ -88,7 +84,7 @@ function FormularioUsuario({ base }) {
                 <CampoDireccion {...propsCampo} />
                 <CampoSelect nombre="rol" etiqueta="Rol:" opciones={OPCIONES_ROL} {...propsCampo} />
                 <Form.Check type="switch" id="activo" name="activo" label="Cuenta activa"
-                  checked={datos.activo} onChange={cambiar} className="mb-3" />
+                  checked={datos.activo} onChange={actualizarCampo} className="mb-3" />
               </Col>
             </Row>
             <div className="d-flex justify-content-end gap-2">

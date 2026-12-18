@@ -98,4 +98,18 @@ describe("FormularioProducto", () => {
 
     expect(await screen.findByText("No tienes permisos para realizar esta operación")).toBeInTheDocument();
   });
+
+  test("valida el precio al salir del campo y quita la alerta al corregirlo", async () => {
+    const usuario = userEvent.setup();
+    renderizar("/admin/productos/nuevo");
+
+    await usuario.type(screen.getByLabelText("Precio"), "-5");
+    await usuario.tab();
+    expect(screen.getByText("El precio debe ser un número entero mayor o igual a 0")).toBeInTheDocument();
+    expect(screen.queryByText("El ID es obligatorio")).not.toBeInTheDocument();
+
+    await usuario.clear(screen.getByLabelText("Precio"));
+    await usuario.type(screen.getByLabelText("Precio"), "9990");
+    expect(screen.queryByText("El precio debe ser un número entero mayor o igual a 0")).not.toBeInTheDocument();
+  });
 });

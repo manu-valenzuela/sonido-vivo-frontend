@@ -6,6 +6,7 @@ import TablaDetalleProductos from "../components/compras/TablaDetalleProductos";
 import EstadoCarga from "../components/comunes/EstadoCarga";
 import useCargaApi from "../hooks/useCargaApi";
 import useCuentaRegresiva from "../hooks/useCuentaRegresiva";
+import useFormulario from "../hooks/useFormulario";
 import { obtenerPerfil } from "../services/usuarioService";
 import { crearVenta, registrarVentaRechazada } from "../services/ventaService";
 import { validarCheckout } from "../utils/validarCheckout";
@@ -19,11 +20,10 @@ function Checkout({ carrito }) {
   const { items, total } = carrito.carrito;
   const { datos: perfil, cargando, error } = useCargaApi(obtenerPerfil);
   const { state } = useLocation();
-  const [datos, setDatos] = useState(() => ({
-    ...inicial,
-    ...(state?.datosDespacho ?? {}),
-  }));
-  const [errores, setErrores] = useState({});
+  const { datos, errores, actualizarCampo, validarAlSalir, validarTodo } = useFormulario(
+    { ...inicial, ...(state?.datosDespacho ?? {}) },
+    validarCheckout
+  );
   const [procesando, setProcesando] = useState(false);
   const navigate = useNavigate();
 
@@ -68,16 +68,9 @@ function Checkout({ carrito }) {
     irAPagoError(mensaje);
   }
 
-  function cambiar(evento) {
-    const { name, value } = evento.target;
-    setDatos((actual) => ({ ...actual, [name]: value }));
-  }
-
   function pagar(evento) {
     evento.preventDefault();
-    const nuevosErrores = validarCheckout(datos);
-    setErrores(nuevosErrores);
-    if (Object.keys(nuevosErrores).length === 0) setProcesando(true);
+    if (validarTodo()) setProcesando(true);
   }
 
   if (items.length === 0 && !procesando) {
@@ -119,9 +112,9 @@ function Checkout({ carrito }) {
                     <p className="mb-1"><strong>{perfil.nombre} {perfil.apellidos}</strong></p>
                     <p className="mb-1 text-muted">{perfil.email}</p>
                     <p className="mb-3 text-muted">{perfil.direccion}, {perfil.comunaNombre}, {perfil.regionNombre}</p>
-                    <Form onSubmit={pagar} noValidate>
+                    <Form onSubmit={pagar} onBlur={validarAlSalir} noValidate>
                       <fieldset disabled={procesando}>
-                        <CampoDespacho datos={datos} errores={errores} onChange={cambiar}
+                        <CampoDespacho datos={datos} errores={errores} onChange={actualizarCampo}
                           direccionPerfil={perfil.direccion} />
                       </fieldset>
                       {procesando ? (

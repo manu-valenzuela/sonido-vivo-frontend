@@ -28,7 +28,6 @@ function MiPerfil() {
                   <Dato etiqueta="Nombre" valor={`${perfil.nombre} ${perfil.apellidos}`} />
                   <Dato etiqueta="RUN" valor={perfil.run} />
                   <Dato etiqueta="Email" valor={perfil.email} />
-                  <Dato etiqueta="Teléfono" valor={perfil.telefono} />
                   <Dato etiqueta="Dirección" valor={perfil.direccion} />
                   <Dato etiqueta="Comuna" valor={perfil.comunaNombre} />
                   <Dato etiqueta="Región" valor={perfil.regionNombre} />

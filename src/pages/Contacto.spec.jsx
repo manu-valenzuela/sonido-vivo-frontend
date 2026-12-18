@@ -53,4 +53,19 @@ describe("Contacto", () => {
 
     expect(await screen.findByText("El formato del correo electrónico no es válido")).toBeInTheDocument();
   });
+
+  test("valida cada campo al salir de él y quita la alerta al corregirlo", async () => {
+    const usuario = userEvent.setup();
+    render(<Contacto />);
+
+    await usuario.type(screen.getByLabelText("Nombre:"), "Camila123");
+    await usuario.tab();
+    expect(screen.getByText("El nombre solo puede contener letras")).toBeInTheDocument();
+    // Los campos que el usuario no tocó no muestran alertas
+    expect(screen.queryByText("Mensaje obligatorio")).not.toBeInTheDocument();
+
+    await usuario.clear(screen.getByLabelText("Nombre:"));
+    await usuario.type(screen.getByLabelText("Nombre:"), "Camila");
+    expect(screen.queryByText("El nombre solo puede contener letras")).not.toBeInTheDocument();
+  });
 });

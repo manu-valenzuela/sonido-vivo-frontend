@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import CampoTexto from "../../components/form/CampoTexto";
 import AlertaResultado from "../../components/comunes/AlertaResultado";
 import useAccionApi from "../../hooks/useAccionApi";
+import useFormulario from "../../hooks/useFormulario";
 import { obtenerBlog, crearBlog, actualizarBlog } from "../../services/blogService";
 import { validarBlog } from "../../utils/validarBlog";
 
@@ -16,34 +17,29 @@ const vacio = {
 function FormularioBlog({ base }) {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [datos, setDatos] = useState(vacio);
-  const [errores, setErrores] = useState({});
+  const { datos, errores, actualizarCampo, validarAlSalir, validarTodo, cargarDatos } = useFormulario(
+    vacio,
+    validarBlog
+  );
   const [errorCarga, setErrorCarga] = useState("");
   const accion = useAccionApi();
 
   useEffect(() => {
     if (!id) return;
     obtenerBlog(id)
-      .then((blog) => setDatos(Object.fromEntries(Object.keys(vacio).map((campo) => [campo, blog[campo] ?? ""]))))
+      .then((blog) => cargarDatos(Object.fromEntries(Object.keys(vacio).map((campo) => [campo, blog[campo] ?? ""]))))
       .catch((e) => setErrorCarga(e.message));
-  }, [id]);
-
-  function cambiar(evento) {
-    const { name, value } = evento.target;
-    setDatos((actual) => ({ ...actual, [name]: value }));
-  }
+  }, [id, cargarDatos]);
 
   async function enviar(evento) {
     evento.preventDefault();
-    const nuevosErrores = validarBlog(datos);
-    setErrores(nuevosErrores);
-    if (Object.keys(nuevosErrores).length > 0) return;
+    if (!validarTodo()) return;
 
     const listo = await accion.ejecutar(() => (id ? actualizarBlog(id, datos) : crearBlog(datos)));
     if (listo) navigate(`${base}/blog`);
   }
 
-  const propsCampo = { datos, errores, onChange: cambiar };
+  const propsCampo = { datos, errores, onChange: actualizarCampo };
 
   return (
     <>
@@ -51,7 +47,7 @@ function FormularioBlog({ base }) {
       <AlertaResultado error={errorCarga || accion.error} onCerrar={accion.limpiar} />
       <Card className="shadow-sm">
         <Card.Body>
-          <Form onSubmit={enviar} noValidate>
+          <Form onSubmit={enviar} onBlur={validarAlSalir} noValidate>
             <CampoTexto nombre="titulo" etiqueta="Título" maxLength={200} {...propsCampo} />
             <CampoTexto nombre="resumen" etiqueta="Resumen" multilinea filas={2} maxLength={500} {...propsCampo} />
             <CampoTexto nombre="imagen" etiqueta="URL de la imagen" maxLength={500} {...propsCampo}

@@ -7,6 +7,7 @@ import AlertaResultado from "../../components/comunes/AlertaResultado";
 import ModalConfirmacion from "../../components/comunes/ModalConfirmacion";
 import useCargaApi from "../../hooks/useCargaApi";
 import useAccionApi from "../../hooks/useAccionApi";
+import useFormulario from "../../hooks/useFormulario";
 import { generarReporte, listarReportes, eliminarReporte } from "../../services/reporteService";
 import { validarReporte } from "../../utils/validarReporte";
 import { formatearFecha, formatearPeriodo } from "../../utils/fecha";
@@ -15,23 +16,15 @@ const vacio = { titulo: "", fechaInicio: "", fechaFin: "" };
 
 function GestionReportes({ base }) {
   const navigate = useNavigate();
-  const [datos, setDatos] = useState(vacio);
-  const [errores, setErrores] = useState({});
+  const { datos, errores, actualizarCampo, validarAlSalir, validarTodo } = useFormulario(vacio, validarReporte);
   const [porEliminar, setPorEliminar] = useState(null);
   const { datos: lista, cargando, error, recargar } = useCargaApi(listarReportes);
   const accion = useAccionApi();
   const reportes = lista ?? [];
 
-  function cambiar(evento) {
-    const { name, value } = evento.target;
-    setDatos((actual) => ({ ...actual, [name]: value }));
-  }
-
   async function generar(evento) {
     evento.preventDefault();
-    const nuevosErrores = validarReporte(datos);
-    setErrores(nuevosErrores);
-    if (Object.keys(nuevosErrores).length > 0) return;
+    if (!validarTodo()) return;
 
     let reporte = null;
     const listo = await accion.ejecutar(async () => {
@@ -50,7 +43,7 @@ function GestionReportes({ base }) {
     if (listo) recargar();
   }
 
-  const propsCampo = { datos, errores, onChange: cambiar };
+  const propsCampo = { datos, errores, onChange: actualizarCampo };
 
   return (
     <>
@@ -58,7 +51,7 @@ function GestionReportes({ base }) {
       <Card className="shadow-sm mb-4">
         <Card.Header className="fw-bold">Generar reporte</Card.Header>
         <Card.Body>
-          <Form onSubmit={generar} noValidate>
+          <Form onSubmit={generar} onBlur={validarAlSalir} noValidate>
             <Row className="align-items-end">
               <Col md={5}><CampoTexto nombre="titulo" etiqueta="Título (opcional)" maxLength={150} {...propsCampo} /></Col>
               <Col md={3}><CampoTexto nombre="fechaInicio" etiqueta="Desde (opcional)" tipo="date" {...propsCampo} /></Col>

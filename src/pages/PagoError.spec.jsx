@@ -50,4 +50,19 @@ describe("PagoError", () => {
 
     expect(screen.getByText("Checkout destino: Av. Providencia 456")).toBeInTheDocument();
   });
+
+  test("valida la dirección al salir del campo y no reintenta si es inválida", () => {
+    renderizar({ datosDespacho: { tipoDespacho: "DOMICILIO", lugarDespacho: "" } });
+    const direccion = screen.getByLabelText("Dirección de despacho (opcional):");
+
+    fireEvent.change(direccion, { target: { value: "<b>" } });
+    fireEvent.blur(direccion);
+    expect(screen.getByText("La dirección contiene caracteres no permitidos")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Reintentar pago" }));
+    expect(screen.queryByText(/Checkout destino/)).not.toBeInTheDocument();
+
+    fireEvent.change(direccion, { target: { value: "Av. Prat 123" } });
+    expect(screen.queryByText("La dirección contiene caracteres no permitidos")).not.toBeInTheDocument();
+  });
 });
