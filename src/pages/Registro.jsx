@@ -34,7 +34,7 @@ function Registro() {
 
   async function enviar(evento) {
     evento.preventDefault();
-        if (!validarTodo()) return;
+    if (!validarTodo()) return;
 
     setEnviando(true);
     setErrorApi("");
@@ -47,7 +47,7 @@ function Registro() {
         comunaId: Number(datos.comunaId),
       });
       setRegistrado(true);
-    
+      reiniciar();
     } catch (e) {
       setErrorApi(e.message);
     } finally {
