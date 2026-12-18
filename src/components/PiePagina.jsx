@@ -1,9 +1,13 @@
+import { useState } from "react";
 import { Container, Row, Col, Nav } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import MapaTienda from "./MapaTienda";
-import { ENLACES } from "../utils/enlaces";
+import ModalVideo from "./comunes/ModalVideo";
+import { ENLACES, VIDEO_AFINAR_GUITARRA } from "../utils/enlaces";
 
 function PiePagina() {
+  const [mostrarVideo, setMostrarVideo] = useState(false);
+
   return (
     <footer className="bg-dark text-light pt-5 pb-3" data-bs-theme="dark">
       <Container>
@@ -16,6 +20,10 @@ function PiePagina() {
                   {texto}
                 </Nav.Link>
               ))}
+              <Nav.Link as="button" onClick={() => setMostrarVideo(true)}
+                className="px-0 py-1 text-start link-light link-opacity-75 link-opacity-100-hover">
+                Cómo afinar tu guitarra
+              </Nav.Link>
             </Nav>
           </Col>
 
@@ -50,6 +58,8 @@ function PiePagina() {
         2026 Sonido Vivo · Desarrollado para Fullstack II, DuocUC, por Román Suárez y Manuel Valenzuela.
         </p>
       </Container>
+      <ModalVideo mostrar={mostrarVideo} titulo="Cómo afinar tu guitarra" urlVideo={VIDEO_AFINAR_GUITARRA}
+        onCerrar={() => setMostrarVideo(false)} />
     </footer>
   );
 }
