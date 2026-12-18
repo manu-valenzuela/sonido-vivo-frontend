@@ -31,7 +31,7 @@ function FilaInventario({ producto, procesando, onGuardar }) {
         <InputGroup size="sm">
           <Form.Control type="number" min="0" step="1" value={stock} isInvalid={!valido}
             aria-label={`Stock de ${producto.nombre}`} onChange={(e) => setStock(e.target.value)} />
-          <Button variant="primary" disabled={!cambiado || procesando} onClick={() => onGuardar(producto, Number(stock))}>
+          <Button variant="dark" disabled={!cambiado || procesando} onClick={() => onGuardar(producto, Number(stock))}>
             Guardar
           </Button>
         </InputGroup>

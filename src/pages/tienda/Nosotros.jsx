@@ -1,4 +1,4 @@
-import { Container, Row, Col, Image } from 'react-bootstrap';
+import { Container, Row, Col } from 'react-bootstrap';
 import TarjetaPilar from '../../components/tienda/TarjetaPilares';
 import Encabezado from "../../components/tienda/Encabezado";
 import { HISTORIA, PILARES } from "../../utils/data/nosotros";
@@ -7,7 +7,7 @@ function Nosotros() {
 
   return (
     <div
-      className="py-4"
+      className="fondo-completo py-4"
       style={{
         backgroundImage:
           "linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url('/img/nosotros/nosotros1.jpg')",

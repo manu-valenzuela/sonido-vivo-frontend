@@ -25,7 +25,7 @@ function GestionBlog({ base, esAdmin = false }) {
     <>
       <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
         <h1 className="h3 fw-bold mb-0">Blog</h1>
-        <Button as={Link} to={`${base}/blog/nuevo`}>➕ Nuevo artículo</Button>
+        <Button variant="dark" as={Link} to={`${base}/blog/nuevo`}>Nuevo artículo</Button>
       </div>
       <AlertaResultado error={accion.error} exito={accion.exito} onCerrar={accion.limpiar} />
       <EstadoCarga cargando={cargando} error={error} vacio={blogs.length === 0} mensajeVacio="Aún no hay artículos.">
@@ -38,7 +38,7 @@ function GestionBlog({ base, esAdmin = false }) {
                 <td className="text-nowrap">{formatearFecha(blog.fecha)}</td>
                 <td className="text-nowrap">
                   <Button as={Link} to={`/blog/${blog.id}`} size="sm" variant="outline-secondary" className="me-1">Ver</Button>
-                  <Button as={Link} to={`${base}/blog/${blog.id}/editar`} size="sm" variant="primary">Editar</Button>
+                  <Button variant="dark" as={Link} to={`${base}/blog/${blog.id}/editar`} size="sm" variant="outline-dark">Editar</Button>
                   {esAdmin && (
                     <Button size="sm" variant="outline-danger" className="ms-1" onClick={() => setPorEliminar(blog)}>Eliminar</Button>
                   )}

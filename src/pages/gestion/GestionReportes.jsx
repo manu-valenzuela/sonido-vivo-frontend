@@ -57,7 +57,7 @@ function GestionReportes({ base }) {
               <Col md={3}><CampoTexto nombre="fechaInicio" etiqueta="Desde (opcional)" tipo="date" {...propsCampo} /></Col>
               <Col md={3}><CampoTexto nombre="fechaFin" etiqueta="Hasta (opcional)" tipo="date" {...propsCampo} /></Col>
             </Row>
-            <Button type="submit" disabled={accion.procesando}>{accion.procesando ? "Generando..." : "Generar reporte"}</Button>
+            <Button type="submit" variant="dark" disabled={accion.procesando}>{accion.procesando ? "Generando..." : "Generar reporte"}</Button>
           </Form>
         </Card.Body>
       </Card>
@@ -76,7 +76,7 @@ function GestionReportes({ base }) {
                 <td>{reporte.emitidoPor}</td>
                 <td>{formatearPeriodo(reporte.fechaInicio, reporte.fechaFin)}</td>
                 <td className="text-nowrap">
-                  <Button as={Link} to={`${base}/reportes/${reporte.id}`} size="sm" variant="primary" className="me-1">Ver</Button>
+                  <Button as={Link} to={`${base}/reportes/${reporte.id}`} size="sm" variant="outline-dark" className="me-1">Ver</Button>
                   <Button size="sm" variant="outline-danger" onClick={() => setPorEliminar(reporte)}>Eliminar</Button>
                 </td>
               </tr>

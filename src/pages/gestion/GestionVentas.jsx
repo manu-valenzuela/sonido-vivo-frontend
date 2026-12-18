@@ -61,7 +61,7 @@ function GestionVentas({ esAdmin = false }) {
                   <td className="text-nowrap">
                     <Button size="sm" variant="outline-secondary" className="me-1" onClick={() => setVentaVisible(venta)}>Ver</Button>
                     {siguiente && (
-                      <Button size="sm" variant="primary" disabled={accion.procesando} onClick={() => avanzar(venta)}>
+                      <Button size="sm" variant="outline-dark" disabled={accion.procesando} onClick={() => avanzar(venta)}>
                         Avanzar a: {ESTADOS_VENTA[siguiente].texto}
                       </Button>
                     )}

@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import ItemCarrito from "../../components/cliente/ItemCarrito";
 import { formatearPrecio } from "../../utils/precio";
 import AlertaResultado from "../../components/comunes/AlertaResultado";
+import Encabezado from "../../components/tienda/Encabezado";
+import BtnProductos from "../../components/comunes/BtnProductos";
 
 function Carrito({ carrito }) {
   const { items, total } = carrito.carrito;

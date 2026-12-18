@@ -28,7 +28,7 @@ function renderizar(carrito) {
 describe("Carrito", () => {
   test("sin productos invita a volver al catálogo", () => {
     renderizar(crearCarrito({ carrito: { items: [], total: 0, totalItems: 0 } }));
-    expect(screen.getByText("Tu carrito está vacío 🛒")).toBeInTheDocument();
+    expect(screen.getByText("Tu carrito está vacío :(")).toBeInTheDocument();
   });
 
   test("muestra cada producto con su subtotal y el total a pagar", () => {

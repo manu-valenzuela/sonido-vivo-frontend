@@ -3,6 +3,7 @@ import EstadoCarga from "../../components/comunes/EstadoCarga";
 import useCargaApi from "../../hooks/useCargaApi";
 import { obtenerPerfil } from "../../services/usuarioService";
 import { formatearFecha } from "../../utils/fecha";
+import Encabezado from "../../components/tienda/Encabezado";
 
 function Dato({ etiqueta, valor }) {
   return (

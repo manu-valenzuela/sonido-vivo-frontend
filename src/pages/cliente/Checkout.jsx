@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Alert, Button, Card, Col, Container, Form, ProgressBar, Row } from "react-bootstrap";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import CampoDespacho from "../../components/comunes/form/CampoDespacho";
 import TablaDetalleProductos from "../../components/comunes/TablaDetalleProductos";
 import EstadoCarga from "../../components/comunes/EstadoCarga";
@@ -12,6 +12,8 @@ import { crearVenta, registrarVentaRechazada } from "../../services/ventaService
 import { validarCheckout } from "../../utils/validaciones/validarCheckout";
 import { METODO_PAGO_SIMULADO } from "../../utils/estados";
 import { formatearPrecio } from "../../utils/precio";
+import Encabezado from "../../components/tienda/Encabezado";
+import BtnProductos from "../../components/comunes/BtnProductos";
 
 const SEGUNDOS_PAGO = 5;
 const inicial = { tipoDespacho: "DOMICILIO", lugarDespacho: "" };
