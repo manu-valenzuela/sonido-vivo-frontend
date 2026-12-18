@@ -5,6 +5,7 @@ import useCargaApi from "../../hooks/useCargaApi";
 import { obtenerReporte } from "../../services/reporteService";
 import { formatearFecha, formatearPeriodo } from "../../utils/fecha";
 import { formatearPrecio, formatearMonto } from "../../utils/precio";
+import TituloPanel from "../../components/gestion/TituloPanel";
 
 function Indicador({ titulo, valor, detalle }) {
   return (
@@ -24,7 +25,7 @@ function TablaAlertaStock({ titulo, productos }) {
   return (
     <Card className="shadow-sm h-100">
       <Card.Header className="fw-bold">{titulo} ({productos.length})</Card.Header>
-      <Card.Body className="p-0" style={{ maxHeight: "360px", overflowY: "auto" }}>
+      <Card.Body className="lista-desplazable overflow-y-auto p-0">
         <Table size="sm" className="mb-0 align-middle">
           <thead><tr><th>ID</th><th>Producto</th><th className="text-end">Precio</th><th className="text-end">Stock</th></tr></thead>
           <tbody>
@@ -48,10 +49,8 @@ function DetalleReporte({ base }) {
       <EstadoCarga cargando={cargando} error={error}>
         {r && (
           <>
-            <h1 className="h3 fw-bold mb-1">{r.titulo}</h1>
-            <p className="text-muted">
-              Reporte #{r.id} · emitido el {formatearFecha(r.fechaEmision)} por {r.emitidoPor} · período: {formatearPeriodo(r.fechaInicio, r.fechaFin)}
-            </p>
+            <TituloPanel titulo={r.titulo}
+              subtitulo={`Reporte #${r.id} · emitido el ${formatearFecha(r.fechaEmision)} por ${r.emitidoPor} · período: ${formatearPeriodo(r.fechaInicio, r.fechaFin)}`} />
 
             <h2 className="h5 fw-bold mt-4 mb-3">Ventas</h2>
             <Row className="g-3">

@@ -11,6 +11,7 @@ import useFormulario from "../../hooks/useFormulario";
 import { generarReporte, listarReportes, eliminarReporte } from "../../services/reporteService";
 import { validarReporte } from "../../utils/validaciones/validarReporte";
 import { formatearFecha, formatearPeriodo } from "../../utils/fecha";
+import TituloPanel from "../../components/gestion/TituloPanel";
 
 const vacio = { titulo: "", fechaInicio: "", fechaFin: "" };
 
@@ -47,7 +48,7 @@ function GestionReportes({ base }) {
 
   return (
     <>
-      <h1 className="h3 fw-bold mb-4">Reportes</h1>
+      <TituloPanel titulo="Reportes" />
       <Card className="shadow-sm mb-4">
         <Card.Header className="fw-bold">Generar reporte</Card.Header>
         <Card.Body>

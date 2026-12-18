@@ -17,7 +17,7 @@ function TarjetaBlog({ blog }) {
           </Card.Body>
         </Col>
         <Col md={4} className="order-1 order-md-2">
-          <Card.Img src={blog.imagen} alt={blog.titulo} style={{ height: "220px", objectFit: "cover" }} />
+          <Card.Img src={blog.imagen} alt={blog.titulo} className="imagen-tarjeta object-fit-cover" />
         </Col>
       </Row>
     </Card>

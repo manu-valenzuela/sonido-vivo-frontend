@@ -19,13 +19,8 @@ function CarruselOfertas() {
         {ofertas.map((producto) => (
           <Carousel.Item key={producto.id}>
             <div
-              className="d-flex flex-column justify-content-center align-items-center text-center text-white p-4"
-              style={{
-                height: "300px",
-                backgroundImage: `linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url(${producto.imagen})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
+              className="diapositiva-oferta d-flex flex-column justify-content-center align-items-center text-center text-white p-4"
+              style={{ "--imagen-fondo": `url(${producto.imagen})` }}
             >
               <h4 className="mb-2">{producto.nombre}</h4>
               <p className="small mb-3">{producto.descripcion}</p>

@@ -8,6 +8,7 @@ import useAccionApi from "../../hooks/useAccionApi";
 import useCargaApi from "../../hooks/useCargaApi";
 import { listarBlogs, eliminarBlog } from "../../services/blogService";
 import { formatearFecha } from "../../utils/fecha";
+import TituloPanel from "../../components/gestion/TituloPanel";
 
 function GestionBlog({ base, esAdmin = false }) {
   const { datos, cargando, error, recargar } = useCargaApi(listarBlogs);
@@ -23,10 +24,9 @@ function GestionBlog({ base, esAdmin = false }) {
 
   return (
     <>
-      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-        <h1 className="h3 fw-bold mb-0">Blog</h1>
+      <TituloPanel titulo="Blog">
         <Button variant="dark" as={Link} to={`${base}/blog/nuevo`}>Nuevo artículo</Button>
-      </div>
+      </TituloPanel>
       <AlertaResultado error={accion.error} exito={accion.exito} onCerrar={accion.limpiar} />
       <EstadoCarga cargando={cargando} error={error} vacio={blogs.length === 0} mensajeVacio="Aún no hay artículos.">
         <Table responsive hover className="align-middle">
@@ -38,7 +38,7 @@ function GestionBlog({ base, esAdmin = false }) {
                 <td className="text-nowrap">{formatearFecha(blog.fecha)}</td>
                 <td className="text-nowrap">
                   <Button as={Link} to={`/blog/${blog.id}`} size="sm" variant="outline-secondary" className="me-1">Ver</Button>
-                  <Button variant="dark" as={Link} to={`${base}/blog/${blog.id}/editar`} size="sm" variant="outline-dark">Editar</Button>
+                  <Button as={Link} to={`${base}/blog/${blog.id}/editar`} size="sm" variant="outline-dark">Editar</Button>
                   {esAdmin && (
                     <Button size="sm" variant="outline-danger" className="ms-1" onClick={() => setPorEliminar(blog)}>Eliminar</Button>
                   )}

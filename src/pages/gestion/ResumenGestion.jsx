@@ -4,6 +4,7 @@ import useCargaApi from "../../hooks/useCargaApi";
 import { listarVentas } from "../../services/ventaService";
 import { listarMensajes } from "../../services/contactoService";
 import { listarProductos } from "../../services/productoService";
+import TituloPanel from "../../components/gestion/TituloPanel";
 
 const STOCK_CRITICO = 3;
 
@@ -26,7 +27,7 @@ function TarjetaIndicador({ titulo, consulta, contar, ruta }) {
 function ResumenGestion({ base }) {
   return (
     <>
-      <h1 className="h3 fw-bold mb-4">Resumen</h1>
+      <TituloPanel titulo="Resumen" />
       <Row className="g-3">
         <TarjetaIndicador titulo="Ventas por preparar" ruta={`${base}/ventas`}
           consulta={() => listarVentas("PAGADA")} contar={(ventas) => ventas.length} />

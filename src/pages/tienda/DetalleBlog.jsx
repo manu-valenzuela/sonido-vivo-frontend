@@ -22,7 +22,7 @@ function DetalleBlog() {
                 </header>
 
                 <Image src={blog.imagen} alt={blog.titulo} fluid rounded
-                  className="w-100 mb-4 shadow-sm" style={{ maxHeight: "420px", objectFit: "cover" }} />
+                  className="imagen-detalle object-fit-cover w-100 mb-4 shadow-sm" />
 
                 <div className="fs-5 mb-5">
                   <p className="mb-4">{blog.parrafo1}</p>

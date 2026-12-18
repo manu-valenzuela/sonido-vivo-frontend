@@ -9,6 +9,7 @@ import { listarBoletas } from "../../services/boletaService";
 import { ESTADOS_BOLETA } from "../../utils/estados";
 import { formatearPrecio } from "../../utils/precio";
 import { formatearFecha } from "../../utils/fecha";
+import TituloPanel from "../../components/gestion/TituloPanel";
 
 function GestionBoletas() {
   const [estado, setEstado] = useState("");
@@ -18,7 +19,7 @@ function GestionBoletas() {
 
   return (
     <>
-      <h1 className="h3 fw-bold mb-4">Boletas</h1>
+      <TituloPanel titulo="Boletas" />
       <FiltroEstado id="filtroBoletas" valor={estado} catalogo={ESTADOS_BOLETA} onCambiar={setEstado} />
       <EstadoCarga cargando={cargando} error={error} vacio={boletas.length === 0} mensajeVacio="No hay boletas para mostrar.">
         <Table responsive hover className="align-middle">

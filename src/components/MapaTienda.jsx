@@ -14,7 +14,8 @@ function MapaTienda() {
           loading="lazy"
           width={450}
           height={200}
-          style={{ maxWidth: 450, width: "100%" }}
+          className="w-100"
+          style={{ maxWidth: 450 }}
         />
       <Card.Body>
         <Card.Text>{DIRECCION}</Card.Text>

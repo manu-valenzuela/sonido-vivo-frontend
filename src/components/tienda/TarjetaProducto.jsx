@@ -8,8 +8,7 @@ const STOCK_CRITICO = 3;
 function TarjetaProducto({ producto, onAgregar }) {
   return (
     <Card as="article" className="h-100 shadow-sm overflow-hidden">
-      <Card.Img variant="top" src={producto.imagen} alt={producto.nombre}
-        style={{ height: "220px", objectFit: "cover" }} />
+      <Card.Img variant="top" src={producto.imagen} alt={producto.nombre} className="imagen-tarjeta object-fit-cover" />
       <Card.Body className="d-flex flex-column justify-content-between">
         <div>
           <div className="d-flex gap-1 flex-wrap mb-2">

@@ -8,7 +8,7 @@ function TarjetaPilar({ imagen, titulo, descripcion }) {
       variant="top"
       src={imagen}
       alt={titulo}
-      style={{ height: 130, objectFit: "cover" }}
+      className="imagen-tarjeta-baja object-fit-cover"
     />
     <Card.Body className="text-center p-3">
       <Card.Title as="h3" className="h6 fw-bold">{titulo}</Card.Title>

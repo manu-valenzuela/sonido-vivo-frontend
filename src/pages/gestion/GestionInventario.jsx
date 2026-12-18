@@ -8,6 +8,7 @@ import useCargaApi from "../../hooks/useCargaApi";
 import useAccionApi from "../../hooks/useAccionApi";
 import { listarProductos, actualizarInventario } from "../../services/productoService";
 import { formatearPrecio } from "../../utils/precio";
+import TituloPanel from "../../components/gestion/TituloPanel";
 
 const POR_PAGINA = 20;
 const STOCK_CRITICO = 3;
@@ -27,7 +28,7 @@ function FilaInventario({ producto, procesando, onGuardar }) {
         {producto.stock === 0 && <Badge bg="danger">Sin stock</Badge>}
         {producto.stock > 0 && producto.stock <= STOCK_CRITICO && <Badge bg="warning" text="dark">Crítico</Badge>}
       </td>
-      <td style={{ minWidth: "170px" }}>
+      <td className="columna-control">
         <InputGroup size="sm">
           <Form.Control type="number" min="0" step="1" value={stock} isInvalid={!valido}
             aria-label={`Stock de ${producto.nombre}`} onChange={(e) => setStock(e.target.value)} />
@@ -58,22 +59,23 @@ function GestionInventario() {
 
   return (
     <>
-      <h1 className="h3 fw-bold mb-4">Inventario</h1>
+      <TituloPanel titulo="Inventario" />
       <FiltrosCatalogo filtros={filtros} onCambiar={(nuevos) => { setFiltros(nuevos); setPagina(1); }} />
       <AlertaResultado error={accion.error} exito={accion.exito} onCerrar={accion.limpiar} />
       <EstadoCarga cargando={cargando} error={error} vacio={productos.length === 0} mensajeVacio="No hay productos con estos filtros.">
-        <Table responsive hover size="sm" className="align-middle">
-          <thead>
-            <tr><th>ID</th><th>Producto</th><th className="text-end">Precio</th><th></th><th>Stock</th></tr>
-          </thead>
-          <tbody>
-            {visibles.map((producto) => (
-              <FilaInventario key={`${producto.id}-${producto.stock}`} producto={producto}
-                procesando={accion.procesando} onGuardar={guardar} />
-            ))}
-          </tbody>
-        </Table>
-        <Paginacion paginaActual={pagina} totalPaginas={totalPaginas} onCambiar={setPagina} />
+        <Paginacion paginaActual={pagina} totalPaginas={totalPaginas} onCambiar={setPagina}>
+          <Table responsive hover size="sm" className="align-middle">
+            <thead>
+              <tr><th>ID</th><th>Producto</th><th className="text-end">Precio</th><th></th><th>Stock</th></tr>
+            </thead>
+            <tbody>
+              {visibles.map((producto) => (
+                <FilaInventario key={`${producto.id}-${producto.stock}`} producto={producto}
+                  procesando={accion.procesando} onGuardar={guardar} />
+              ))}
+            </tbody>
+          </Table>
+        </Paginacion>
       </EstadoCarga>
     </>
   );
