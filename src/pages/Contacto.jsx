@@ -6,26 +6,22 @@ import CampoMensaje from "../components/form/CampoMensaje";
 import { validarContacto } from "../utils/validarContacto";
 import { enviarMensaje } from "../services/contactoService";
 import Encabezado from "../components/Encabezado.jsx";
+import useFormulario from "../hooks/useFormulario";
 
 const inicial = { nombre: "", apellidos: "", email: "", mensaje: "" };
 
 function Contacto() {
-  const [datos, setDatos] = useState(inicial);
-  const [errores, setErrores] = useState({});
+  const { datos, errores, actualizarCampo, validarAlSalir, validarTodo, reiniciar } = useFormulario(
+    inicial,
+    validarContacto
+  );
   const [errorApi, setErrorApi] = useState("");
   const [enviado, setEnviado] = useState(false);
   const [enviando, setEnviando] = useState(false);
 
-  function cambiar(evento) {
-    const { name, value } = evento.target;
-    setDatos((actual) => ({ ...actual, [name]: value }));
-  }
-
   async function enviar(evento) {
     evento.preventDefault();
-    const nuevosErrores = validarContacto(datos);
-    setErrores(nuevosErrores);
-    if (Object.keys(nuevosErrores).length > 0) return;
+    if (!validarTodo()) return;
 
     setEnviando(true);
     setErrorApi("");
@@ -33,7 +29,7 @@ function Contacto() {
     try {
       await enviarMensaje({ ...datos, email: datos.email.trim() });
       setEnviado(true);
-      setDatos(inicial);
+      reiniciar();
     } catch (e) {
       setErrorApi(e.message);
     } finally {
@@ -50,10 +46,10 @@ function Contacto() {
               <Encabezado titulo="Formulario de Contacto"></Encabezado>
               {enviado && <Alert variant="success">Mensaje enviado. Te responderemos a la brevedad.</Alert>}
               {errorApi && <Alert variant="danger">{errorApi}</Alert>}
-              <Form onSubmit={enviar} noValidate>
-                <CampoNombreYApellido datos={datos} errores={errores} onChange={cambiar} />
-                <CampoEmail datos={datos} errores={errores} onChange={cambiar} />
-                <CampoMensaje datos={datos} errores={errores} onChange={cambiar} />
+              <Form onSubmit={enviar} onBlur={validarAlSalir} noValidate>
+                <CampoNombreYApellido datos={datos} errores={errores} onChange={actualizarCampo} />
+                <CampoEmail datos={datos} errores={errores} onChange={actualizarCampo} />
+                <CampoMensaje datos={datos} errores={errores} onChange={actualizarCampo} />
                 <Button type="submit" className="w-100" disabled={enviando}>
                   {enviando ? "Enviando..." : "Enviar mensaje"}
                 </Button>

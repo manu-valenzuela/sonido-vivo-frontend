@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Alert, Button, Card, Col, Container, Form, Row } from "react-bootstrap";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import BtnProductos from "../components/buttons/BtnProductos";
@@ -6,6 +5,7 @@ import CampoDespacho from "../components/form/CampoDespacho";
 import TablaDetalleProductos from "../components/compras/TablaDetalleProductos";
 import { validarCheckout } from "../utils/validarCheckout";
 import { formatearPrecio } from "../utils/precio";
+import useFormulario from "../hooks/useFormulario";
 
 const despachoInicial = { tipoDespacho: "DOMICILIO", lugarDespacho: "" };
 
@@ -17,22 +17,14 @@ function PagoError() {
   const resumen = state?.resumen;
   const perfil = state?.perfil;
 
-  const [datos, setDatos] = useState(() => ({
-    ...despachoInicial,
-    ...(state?.datosDespacho ?? {}),
-  }));
-  const [errores, setErrores] = useState({});
-
-  function cambiar(evento) {
-    const { name, value } = evento.target;
-    setDatos((actual) => ({ ...actual, [name]: value }));
-  }
+  const { datos, errores, actualizarCampo, validarAlSalir, validarTodo } = useFormulario(
+    { ...despachoInicial, ...(state?.datosDespacho ?? {}) },
+    validarCheckout
+  );
 
   function reintentarPago(evento) {
     evento.preventDefault();
-    const nuevosErrores = validarCheckout(datos);
-    setErrores(nuevosErrores);
-    if (Object.keys(nuevosErrores).length === 0) {
+    if (validarTodo()) {
       navigate("/checkout", { state: { datosDespacho: datos } });
     }
   }
@@ -76,11 +68,11 @@ function PagoError() {
                 </div>
               )}
 
-              <Form onSubmit={reintentarPago} noValidate>
+              <Form onSubmit={reintentarPago} onBlur={validarAlSalir} noValidate>
                 <CampoDespacho
                   datos={datos}
                   errores={errores}
-                  onChange={cambiar}
+                  onChange={actualizarCampo}
                   direccionPerfil={perfil?.direccion ?? ""}
                 />
                 <Button type="submit" variant="primary" className="w-100 fw-bold mb-2">

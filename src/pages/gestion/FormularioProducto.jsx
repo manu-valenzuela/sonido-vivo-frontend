@@ -6,6 +6,7 @@ import CampoSelect from "../../components/form/CampoSelect";
 import AlertaResultado from "../../components/comunes/AlertaResultado";
 import useCargaApi from "../../hooks/useCargaApi";
 import useAccionApi from "../../hooks/useAccionApi";
+import useFormulario from "../../hooks/useFormulario";
 import { obtenerProducto, crearProducto, actualizarProducto } from "../../services/productoService";
 import { listarCategorias } from "../../services/categoriaService";
 import { listarMarcas } from "../../services/marcaService";
@@ -21,8 +22,10 @@ const aOpciones = (lista) => (lista ?? []).map(({ id, nombre }) => ({ valor: id,
 function FormularioProducto({ base }) {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [datos, setDatos] = useState(vacio);
-  const [errores, setErrores] = useState({});
+  const { datos, errores, actualizarCampo, validarAlSalir, validarTodo, cargarDatos } = useFormulario(
+    vacio,
+    (valores) => validarProducto(valores, Boolean(id))
+  );
   const [errorCarga, setErrorCarga] = useState("");
   const { datos: categorias } = useCargaApi(listarCategorias);
   const { datos: marcas } = useCargaApi(listarMarcas);
@@ -31,24 +34,17 @@ function FormularioProducto({ base }) {
   useEffect(() => {
     if (!id) return;
     obtenerProducto(id)
-      .then((p) => setDatos({
+      .then((p) => cargarDatos({
         id: p.id, nombre: p.nombre, categoriaId: String(p.categoriaId), marcaId: String(p.marcaId),
         precio: String(p.precio), stock: String(p.stock), descripcion: p.descripcion ?? "",
         imagen: p.imagen ?? "", enOferta: Boolean(p.enOferta),
       }))
       .catch((e) => setErrorCarga(e.message));
-  }, [id]);
-
-  function cambiar(evento) {
-    const { name, value, type, checked } = evento.target;
-    setDatos((actual) => ({ ...actual, [name]: type === "checkbox" ? checked : value }));
-  }
+  }, [id, cargarDatos]);
 
   async function enviar(evento) {
     evento.preventDefault();
-    const nuevosErrores = validarProducto(datos, Boolean(id));
-    setErrores(nuevosErrores);
-    if (Object.keys(nuevosErrores).length > 0) return;
+    if (!validarTodo()) return;
 
     const cuerpo = {
       ...datos,
@@ -65,7 +61,7 @@ function FormularioProducto({ base }) {
     if (listo) navigate(`${base}/productos`);
   }
 
-  const propsCampo = { datos, errores, onChange: cambiar };
+  const propsCampo = { datos, errores, onChange: actualizarCampo };
 
   return (
     <>
@@ -73,7 +69,7 @@ function FormularioProducto({ base }) {
       <AlertaResultado error={errorCarga || accion.error} onCerrar={accion.limpiar} />
       <Card className="shadow-sm">
         <Card.Body>
-          <Form onSubmit={enviar} noValidate>
+          <Form onSubmit={enviar} onBlur={validarAlSalir} noValidate>
             <Row>
               <Col md={6}>
                 {!id && <CampoTexto nombre="id" etiqueta="ID" maxLength={5} ayuda="Entre 3 y 5 caracteres, por ejemplo GA035." {...propsCampo} />}
@@ -85,7 +81,7 @@ function FormularioProducto({ base }) {
                   <Col><CampoTexto nombre="stock" etiqueta="Stock" tipo="number" min="0" step="1" {...propsCampo} /></Col>
                 </Row>
                 <Form.Check type="switch" id="enOferta" name="enOferta" label="Producto en oferta"
-                  checked={datos.enOferta} onChange={cambiar} className="mb-3" />
+                  checked={datos.enOferta} onChange={actualizarCampo} className="mb-3" />
               </Col>
               <Col md={6}>
                 <CampoTexto nombre="descripcion" etiqueta="Descripción (opcional)" multilinea filas={4} maxLength={500} {...propsCampo} />

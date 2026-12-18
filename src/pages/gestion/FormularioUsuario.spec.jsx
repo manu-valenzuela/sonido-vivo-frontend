@@ -96,4 +96,23 @@ describe("FormularioUsuario", () => {
     renderizar("/admin/usuarios/99/editar");
     expect(await screen.findByText("Usuario no encontrado")).toBeInTheDocument();
   });
+
+  test("al editar, abrir el usuario no muestra alertas; aparecen al modificar un campo y salir", async () => {
+    const usuario = userEvent.setup();
+    obtenerUsuario.mockResolvedValue({
+      id: 3, nombre: "Tomás", apellidos: "Pérez", run: "222222222", email: "tomas@duoc.cl", telefono: "",
+      regionId: 7, comunaId: 84, direccion: "Los Aromos 55", rol: "TRABAJADOR", activo: true,
+    });
+    renderizar("/admin/usuarios/3/editar");
+    await waitFor(() => expect(screen.getByLabelText("RUN:")).toHaveValue("222222222"));
+
+    await usuario.click(screen.getByLabelText("RUN:"));
+    await usuario.tab();
+    expect(screen.queryByText("El RUN ingresado no es válido")).not.toBeInTheDocument();
+
+    await usuario.clear(screen.getByLabelText("RUN:"));
+    await usuario.type(screen.getByLabelText("RUN:"), "222222223");
+    await usuario.tab();
+    expect(screen.getByText("El RUN ingresado no es válido")).toBeInTheDocument();
+  });
 });

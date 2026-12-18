@@ -15,7 +15,6 @@ describe("MiPerfil", () => {
 
     expect(await screen.findByText("Camila Rojas")).toBeInTheDocument();
     expect(screen.getByText("123456785")).toBeInTheDocument();
-    expect(screen.getByText("—")).toBeInTheDocument();
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   });
 

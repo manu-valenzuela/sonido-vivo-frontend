@@ -133,4 +133,18 @@ describe("Checkout", () => {
     fireEvent.click(screen.getByRole("button", { name: /Pagar/ }));
     expect(screen.queryByText(/Procesando pago/)).not.toBeInTheDocument();
   });
+
+  test("valida la dirección alternativa al salir del campo y quita la alerta al corregirla", async () => {
+    renderizar();
+    await screen.findByText("Camila Rojas");
+    const direccion = screen.getByLabelText("Dirección de despacho (opcional):");
+
+    fireEvent.change(direccion, { target: { value: "<script>" } });
+    expect(screen.queryByText("La dirección contiene caracteres no permitidos")).not.toBeInTheDocument();
+    fireEvent.blur(direccion);
+    expect(screen.getByText("La dirección contiene caracteres no permitidos")).toBeInTheDocument();
+
+    fireEvent.change(direccion, { target: { value: "Los Aromos 55" } });
+    expect(screen.queryByText("La dirección contiene caracteres no permitidos")).not.toBeInTheDocument();
+  });
 });

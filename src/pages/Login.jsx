@@ -6,27 +6,20 @@ import CampoContrasena from "../components/form/CampoContrasena";
 import { validarLogin } from "../utils/validarLogin";
 import { rutaInicioPorRol } from "../utils/roles";
 import Encabezado from "../components/Encabezado";
+import useFormulario from "../hooks/useFormulario";
 
 const inicial = { email: "", contrasena: "" };
 
 function Login({ onIniciarSesion }) {
-  const [datos, setDatos] = useState(inicial);
-  const [errores, setErrores] = useState({});
+  const { datos, errores, actualizarCampo, validarAlSalir, validarTodo } = useFormulario(inicial, validarLogin);
   const [errorApi, setErrorApi] = useState("");
   const [enviando, setEnviando] = useState(false);
   const navigate = useNavigate();
   const ubicacion = useLocation();
 
-  function cambiar(evento) {
-    const { name, value } = evento.target;
-    setDatos((actual) => ({ ...actual, [name]: value }));
-  }
-
   async function enviar(evento) {
     evento.preventDefault();
-    const nuevosErrores = validarLogin(datos);
-    setErrores(nuevosErrores);
-    if (Object.keys(nuevosErrores).length > 0) return;
+    if (!validarTodo()) return;
 
     setEnviando(true);
     setErrorApi("");
@@ -48,9 +41,9 @@ function Login({ onIniciarSesion }) {
             <Card.Body className="p-4">
               <Encabezado titulo="Iniciar Sesión"></Encabezado>
               {errorApi && <Alert variant="danger">{errorApi}</Alert>}
-              <Form onSubmit={enviar} noValidate>
-                <CampoEmail datos={datos} errores={errores} onChange={cambiar} />
-                <CampoContrasena datos={datos} errores={errores} onChange={cambiar} />
+              <Form onSubmit={enviar} onBlur={validarAlSalir} noValidate>
+                <CampoEmail datos={datos} errores={errores} onChange={actualizarCampo} />
+                <CampoContrasena datos={datos} errores={errores} onChange={actualizarCampo} />
                 <Button type="submit" className="w-100" disabled={enviando}>
                   {enviando ? "Ingresando..." : "Ingresar"}
                 </Button>

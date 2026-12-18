@@ -77,4 +77,17 @@ describe("Login", () => {
     expect(await screen.findByText("Credenciales inválidas")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Ingresar" })).toBeEnabled();
   });
+
+  test("valida el email al salir del campo y quita la alerta al corregirlo", async () => {
+    const usuario = userEvent.setup();
+    renderizar(vi.fn());
+
+    await usuario.type(screen.getByLabelText("Email:"), "admin");
+    expect(screen.queryByText("El email debe contener un @")).not.toBeInTheDocument();
+    await usuario.tab();
+    expect(screen.getByText("El email debe contener un @")).toBeInTheDocument();
+
+    await usuario.type(screen.getByLabelText("Email:"), "@duoc.cl");
+    expect(screen.queryByText("El email debe contener un @")).not.toBeInTheDocument();
+  });
 });
