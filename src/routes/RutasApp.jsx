@@ -1,22 +1,22 @@
 import { Routes, Route } from "react-router-dom";
 import RutaProtegida from "./RutaProtegida";
 import { ROLES } from "../utils/roles";
-import Productos from "../pages/Productos";
-import DetalleProducto from "../pages/DetalleProducto";
-import Carrito from "../pages/Carrito";
-import Checkout from "../pages/Checkout";
-import PagoExitoso from "../pages/PagoExitoso";
-import PagoError from "../pages/PagoError";
-import Nosotros from "../pages/Nosotros";
-import Blog from "../pages/Blog";
-import DetalleBlog from "../pages/DetalleBlog";
-import Contacto from "../pages/Contacto";
-import Registro from "../pages/Registro";
-import Login from "../pages/Login";
-import NoEncontrada from "../pages/NoEncontrada";
+import Productos from "../pages/tienda/Productos";
+import DetalleProducto from "../pages/tienda/DetalleProducto";
+import Carrito from "../pages/cliente/Carrito";
+import Checkout from "../pages/cliente/Checkout";
+import PagoExitoso from "../pages/cliente/PagoExitoso";
+import PagoError from "../pages/cliente/PagoError";
+import Nosotros from "../pages/tienda/Nosotros";
+import Blog from "../pages/tienda/Blog";
+import DetalleBlog from "../pages/tienda/DetalleBlog";
+import Contacto from "../pages/tienda/Contacto";
+import Registro from "../pages/tienda/Registro";
+import Login from "../pages/tienda/Login";
+import NoEncontrada from "../pages/tienda/NoEncontrada";
 import MisCompras from "../pages/cliente/MisCompras";
 import MiPerfil from "../pages/cliente/MiPerfil";
-import EstructuraPanel from "../components/panel/EstructuraPanel";
+import EstructuraPanel from "../components/gestion/EstructuraPanel";
 import { seccionesGestion, seccionesAdministrador } from "./seccionesPanel";
 import ResumenGestion from "../pages/gestion/ResumenGestion";
 import GestionVentas from "../pages/gestion/GestionVentas";
@@ -71,9 +71,11 @@ function RutasApp({ sesion, onIniciarSesion, carrito }) {
         <Route path="/mi-perfil" element={<MiPerfil />} />
       </Route>
 
-      {/* Cliente */}
-      <Route element={<RutaProtegida sesion={sesion} roles={[ROLES.CLIENTE]} />}>
+      {/* Cliente: el carrito tiene su propio aviso en el login */}
+      <Route element={<RutaProtegida sesion={sesion} roles={[ROLES.CLIENTE]} mensaje="Inicia sesión para ver tu carrito." />}>
         <Route path="/carrito" element={<Carrito carrito={carrito} />} />
+      </Route>
+      <Route element={<RutaProtegida sesion={sesion} roles={[ROLES.CLIENTE]} />}>
         <Route path="/checkout" element={<Checkout carrito={carrito} />} />
         <Route path="/pago-exitoso/:ventaId" element={<PagoExitoso />} />
         <Route path="/pago-error" element={<PagoError />} />

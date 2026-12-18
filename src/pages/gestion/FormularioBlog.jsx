@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { Button, Card, Form, Image } from "react-bootstrap";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import CampoTexto from "../../components/form/CampoTexto";
+import CampoTexto from "../../components/comunes/form/CampoTexto";
 import AlertaResultado from "../../components/comunes/AlertaResultado";
 import useAccionApi from "../../hooks/useAccionApi";
 import useFormulario from "../../hooks/useFormulario";
 import { obtenerBlog, crearBlog, actualizarBlog } from "../../services/blogService";
-import { validarBlog } from "../../utils/validarBlog";
+import { validarBlog } from "../../utils/validaciones/validarBlog";
 
 const vacio = {
   titulo: "", resumen: "", imagen: "", parrafo1: "", subtitulo1: "",

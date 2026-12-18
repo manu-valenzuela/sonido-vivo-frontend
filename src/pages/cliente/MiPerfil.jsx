@@ -20,6 +20,7 @@ function MiPerfil() {
     <Container>
       <Row className="justify-content-center">
         <Col md={8} lg={6}>
+        <Encabezado titulo="Mi perfil"></Encabezado>
           <h2 className="mb-4 fw-bold">Mi perfil</h2>
           <EstadoCarga cargando={cargando} error={error}>
             {perfil && (

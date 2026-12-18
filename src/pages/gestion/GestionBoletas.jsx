@@ -3,7 +3,7 @@ import { Button, Modal, Table } from "react-bootstrap";
 import EstadoCarga from "../../components/comunes/EstadoCarga";
 import EstadoBadge from "../../components/comunes/EstadoBadge";
 import FiltroEstado from "../../components/comunes/FiltroEstado";
-import DetalleBoleta from "../../components/compras/DetalleBoleta";
+import DetalleBoleta from "../../components/comunes/DetalleBoleta";
 import useCargaApi from "../../hooks/useCargaApi";
 import { listarBoletas } from "../../services/boletaService";
 import { ESTADOS_BOLETA } from "../../utils/estados";

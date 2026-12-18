@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Button, Card, Col, Form, Image, Row } from "react-bootstrap";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import CampoTexto from "../../components/form/CampoTexto";
-import CampoSelect from "../../components/form/CampoSelect";
+import CampoTexto from "../../components/comunes/form/CampoTexto";
+import CampoSelect from "../../components/comunes/form/CampoSelect";
 import AlertaResultado from "../../components/comunes/AlertaResultado";
 import useCargaApi from "../../hooks/useCargaApi";
 import useAccionApi from "../../hooks/useAccionApi";
@@ -10,7 +10,7 @@ import useFormulario from "../../hooks/useFormulario";
 import { obtenerProducto, crearProducto, actualizarProducto } from "../../services/productoService";
 import { listarCategorias } from "../../services/categoriaService";
 import { listarMarcas } from "../../services/marcaService";
-import { validarProducto } from "../../utils/validarProducto";
+import { validarProducto } from "../../utils/validaciones/validarProducto";
 
 const vacio = {
   id: "", nombre: "", categoriaId: "", marcaId: "", precio: "", stock: "",

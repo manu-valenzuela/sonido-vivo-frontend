@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Accordion, Button, Container } from "react-bootstrap";
 import EstadoCarga from "../../components/comunes/EstadoCarga";
-import EstadoVentaBadge from "../../components/compras/EstadoVentaBadge";
-import TablaDetalleProductos from "../../components/compras/TablaDetalleProductos";
-import ModalBoleta from "../../components/compras/ModalBoleta";
+import EstadoVentaBadge from "../../components/comunes/EstadoVentaBadge";
+import TablaDetalleProductos from "../../components/comunes/TablaDetalleProductos";
+import ModalBoleta from "../../components/cliente/ModalBoleta";
 import useCargaApi from "../../hooks/useCargaApi";
 import { listarMisCompras } from "../../services/ventaService";
 import { formatearPrecio } from "../../utils/precio";

@@ -1,4 +1,5 @@
 import Navegacion from "./components/Navegacion";
+import VolverArriba from "./components/VolverArriba";
 import PiePagina from "./components/PiePagina";
 import RutasApp from "./routes/RutasApp";
 import useSesion from "./hooks/useSesion";
@@ -10,6 +11,7 @@ function App() {
 
   return (
     <>
+      <VolverArriba />
       <Navegacion sesion={sesion} totalItemsCarrito={carrito.carrito.totalItems} onCerrarSesion={cerrarSesion} />
       <main className="">
         <RutasApp sesion={sesion} onIniciarSesion={iniciarSesion} carrito={carrito} />
